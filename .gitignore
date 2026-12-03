@@ -1,0 +1,12 @@
+.venv/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+*.pyc
+*.tif
+*.tiff
+data/raw/
+data/processed/

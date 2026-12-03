@@ -1,0 +1,115 @@
+import React, {useEffect, useMemo, useState} from 'react'
+import {Droplets, MapPin, Map as MapIcon, Download, RotateCcw, ArrowRight, CloudRain, Layers, Mountain, Sprout, Waves, Search} from 'lucide-react'
+import MapPanel from './components/MapPanel.jsx'
+import FactorBars from './components/FactorBars.jsx'
+import PlaceSearch from './components/PlaceSearch.jsx'
+import ObservedPanel from './components/ObservedPanel.jsx'
+import WellQuickInfo from './components/WellQuickInfo.jsx'
+
+const API=import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const BASE={rainfall:.22, soil:.27, slope:.20, landcover:.18, geology:.13}
+const factorNames={rainfall:'Rainfall',soil:'Soil',slope:'Slope',landcover:'Land cover',geology:'Rock type'}
+const scoreText=v=>v==null?'—':`${Math.round(v*100)}/100`
+function inRing(ring,lon,lat){let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i], [xj,yj]=ring[j];if(((yi>lat)!==(yj>lat)) && lon<(xj-xi)*(lat-yi)/(yj-yi)+xi)inside=!inside}return inside}
+function inPoly(rings,lon,lat){return !!rings?.length&&inRing(rings[0],lon,lat)&&!rings.slice(1).some(r=>inRing(r,lon,lat))}
+function contains(f,lon,lat){const g=f.geometry;return g?.type==='Polygon'?inPoly(g.coordinates,lon,lat):g?.type==='MultiPolygon'?g.coordinates.some(r=>inPoly(r,lon,lat)):false}
+
+const sources=[
+ {icon:<CloudRain/>,name:'Rainfall',source:'ERA5-Land rainfall maps (2023–2025), with IMD records for reference',note:'Shows how much rain the wider area receives'},
+ {icon:<Layers/>,name:'Soil',source:'ISRIC SoilGrids',note:'Shows sand and clay content'},
+ {icon:<Mountain/>,name:'Slope',source:'SRTM elevation data',note:'Shows how flat or steep the land is'},
+ {icon:<Sprout/>,name:'Land cover',source:'ESA WorldCover',note:'Shows buildings, greenery, open land and water'},
+ {icon:<Waves/>,name:'Water levels',source:'Telangana groundwater monitoring records',note:'Shows the readings taken at monitoring wells'},
+]
+
+export default function App(){
+ const [tab,setTab]=useState('home')
+ const [data,setData]=useState(null)
+ const [error,setError]=useState('')
+ const [selectedId,setSelectedId]=useState('')
+ const [searchPoint,setSearchPoint]=useState(null)
+ const [focusWellId,setFocusWellId]=useState(null)
+ const [jump,setJump]=useState(0)
+ const [layer,setLayer]=useState('suitability')
+ const [rain,setRain]=useState(0)
+ const [urban,setUrban]=useState(0)
+ const [weights,setWeights]=useState({...BASE})
+ const [changeMode,setChangeMode]=useState('baseline')
+ const [downloading,setDownloading]=useState(false)
+ const payload=useMemo(()=>({
+  rainfall_change:['rainfall','combined'].includes(changeMode)?rain:0,
+  urbanization_change:['urban','combined'].includes(changeMode)?urban:0,
+  weights:['weights','combined'].includes(changeMode)?weights:null,
+ }),[changeMode,rain,urban,weights])
+ useEffect(()=>{
+  const c=new AbortController()
+  fetch(`${API}/api/analyze`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:c.signal})
+   .then(async r=>{if(!r.ok)throw Error('The map could not load');return r.json()})
+   .then(res=>{setData(res);setError('');setSelectedId(old=>old||res.summary?.top_candidates?.[0]?.id||'')})
+   .catch(e=>{if(e.name!=='AbortError')setError('Could not connect to the Python server. Start start.bat.')})
+  return ()=>c.abort()
+ },[payload])
+ const hasMap=!!data?.features?.length
+ const sites=data?.features?.map(f=>f.properties)||[]
+ const selected=sites.find(p=>p.id===selectedId)
+ const candidates=sites.filter(p=>p.is_candidate)
+ const observedPoint=searchPoint||(selected?.centroid?{lat:selected.centroid[1],lon:selected.centroid[0],name:selected.name}:null)
+ function chooseSite(id){setSelectedId(id);setSearchPoint(null);setFocusWellId(null);setJump(x=>x+1);setTab('water')}
+ function choosePlace(place){
+  const lat=Number(place.lat),lon=Number(place.lon)
+  const matched=data?.features?.find(f=>contains(f,lon,lat))
+  setSelectedId(matched?.properties?.id||'')
+  setFocusWellId(place.well_id||null)
+  setSearchPoint({lat,lon,name:place.name||'Selected place'})
+  setJump(x=>x+1);setTab('water')
+ }
+ async function download(){
+  setDownloading(true)
+  try{
+   const r=await fetch(`${API}/api/report.csv`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+   if(!r.ok)throw Error('Could not download the results')
+   const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download='RechargeSense_Hyderabad.csv';a.click();URL.revokeObjectURL(url)
+  }catch(e){setError(e.message)}finally{setDownloading(false)}
+ }
+ const reset=()=>{setRain(0);setUrban(0);setWeights({...BASE});setChangeMode('baseline')}
+ return <div className="site">
+  <header className="header"><button className="logo logo-button" onClick={()=>setTab('home')}><span className="logo-mark"><Droplets size={21}/></span><div><b>ReChargeSense</b><small>Groundwater recharge planning</small></div></button></header>
+  <nav className="tabs" aria-label="Pages">
+   {[["home","Home"],["water","Water scoring"],["future","For future"]].map(([key,name])=><button key={key} className={tab===key?'current':''} onClick={()=>setTab(key)}>{name}</button>)}
+  </nav>
+  {tab==='home'&&<main className="content home-content">
+   <div className="home-hero"><div className="home-tag">Groundwater project · Hyderabad</div><h1>ReChargeSense</h1><h2>An Explainable GeoAI-Based Groundwater Recharge Planning and Decision Support System</h2><p>Find places that could be suitable for helping rainwater enter the ground.</p><button className="hero-button" onClick={()=>setTab('water')}>Check a place <ArrowRight size={17}/></button></div>
+   <div className="home-info"><section className="panel home-card"><h2>What do we do?</h2><p>We study rainfall, soil, slope and land cover to find areas that may be useful for groundwater recharge. You can search for a place, check its score and see nearby groundwater well readings.</p></section>
+    <section className="panel home-card"><h2>Why is it useful?</h2><p>Groundwater is important for homes, farms and daily life. Our website brings different maps and water records together, making it easier to compare areas before planning groundwater recharge work.</p></section></div>
+   <section className="panel resources"><h2>Where do we get the data?</h2><p className="muted">We use public map datasets and groundwater records.</p><div className="source-grid">{sources.map(s=><article className="source-item" key={s.name}><span className="source-icon">{s.icon}</span><div><h3>{s.name}</h3><p>{s.note}</p><small>{s.source}</small></div></article>)}</div><p className="source-note">The score is a first look at the area, not a final decision about constructing a recharge pit. Ground checks are still needed before planning construction.</p></section>
+   <div className="home-credit"><span>– By</span><strong>Team RenewCrew</strong></div>
+  </main>}
+  {tab==='water'&&<main className="content">
+   <div className="intro"><div><h1>Water scoring</h1><p>Search for a place or click the map to see its water-related information.</p></div>{hasMap&&<button className="report-btn" onClick={download} disabled={downloading}><Download size={16}/> Download results</button>}</div>
+   {error&&<p className="error-msg">{error}</p>}
+   <PlaceSearch onLocate={choosePlace}/>
+   <div className="main-grid"><section className="panel"><div className="panel-head"><div><h2><MapIcon size={18}/> Map</h2><p>Choose an area to view its score.</p></div></div>
+    <MapPanel data={data} selectedId={selectedId} onSelect={chooseSite} layer={layer} setLayer={setLayer} jumpTo={jump} searchPoint={searchPoint} onMapClick={(lat,lon)=>choosePlace({lat,lon,name:`${lat.toFixed(4)}, ${lon.toFixed(4)}`})}/>
+    {!hasMap&&<div className="no-map"><strong>Area scores are not ready yet</strong><p>Run <code>data.bat</code> to add land-cover and slope maps. You can still search for nearby water wells.</p></div>}
+   </section>
+   <section className="panel results"><div className="panel-head"><div><h2><MapPin size={18}/> Place details</h2><p>{searchPoint?.name||selected?.name||'Choose a place on the map'}</p></div></div>
+    {selected? <><div className="score-row"><div className="score-number">{scoreText(selected.suitability_score)}</div><div><b>{selected.classification} suitability</b><span>{selected.rank?`Position ${selected.rank} in the study area`:'Not ranked'}</span></div></div>
+      <h3>How is the score calculated?</h3><FactorBars site={selected}/>
+      <div className="result-points"><p><b>Good points:</b> {selected.top_drivers.join(', ')||'—'}</p><p><b>Needs checking:</b> {selected.limiting_factors.join(', ')||'Nothing flagged from available factors'}</p>{selected.constraints?.length>0&&<p><b>Area limits:</b> {selected.constraints.join(', ')}</p>}</div>
+      <div className="small-info"><b>Score uses:</b> {(selected.available_factors||[]).map(k=>factorNames[k]).join(', ')||'none'}. {(selected.missing_factors||[]).length>0?` To improve the result: add ${selected.missing_factors.map(k=>factorNames[k]).join(', ')}.`: ''} This score uses the maps we have, not all five factors. It cannot confirm a recharge site.</div>
+     </>: <div className="empty-panel"><MapPin size={28}/><h3>{searchPoint?'No score for this place yet':'Select a place'}</h3><p>{searchPoint?'We need land-cover and slope maps to calculate a recharge score for this place.':'Search above or click anywhere on the map.'}</p><WellQuickInfo point={observedPoint}/></div>}
+   </section></div>
+   <ObservedPanel point={observedPoint} focusWellId={focusWellId}/>
+   <section className="panel table-panel"><h2>Areas with the highest scores</h2><p className="muted">These are nearby map areas. Tap Show to view the location and its score.</p>{candidates.length?<div className="table-scroll"><table><thead><tr><th>Area</th><th>Score</th><th>Level</th><th></th></tr></thead><tbody>{(data?.summary?.top_candidates||[]).map(p=><tr key={p.id}><td>{p.name || `Area near ${p.centroid?.[1]?.toFixed(3)}°N, ${p.centroid?.[0]?.toFixed(3)}°E`}</td><td>{scoreText(p.suitability_score)}</td><td>{p.classification}</td><td><button className="link-btn" onClick={()=>chooseSite(p.id)}>Show</button></td></tr>)}</tbody></table></div>:<p className="muted">The list will appear after the Hyderabad land-cover and elevation maps have been processed.</p>}</section>
+  </main>}
+  {tab==='future'&&<main className="content"><div className="intro"><div><h1>For future</h1><p>See how the area scores might change with different conditions.</p></div></div>
+   <div className="future-layout"><section className="panel scenario-panel"><h2>What would you like to change?</h2><p className="muted">Try different values and then check the Water scoring page for the updated results.</p>
+    <label>Choose a change<select value={changeMode} onChange={e=>setChangeMode(e.target.value)}><option value="baseline">No changes</option><option value="rainfall">More or less rain</option><option value="urban">More buildings</option><option value="weights">Change score importance</option><option value="combined">Change everything</option></select></label>
+    {['rainfall','combined'].includes(changeMode)&&<label>Rainfall change: <b>{rain>0?'+':''}{rain}%</b><input type="range" min="-40" max="40" step="5" value={rain} onChange={e=>setRain(Number(e.target.value))}/></label>}
+    {['urban','combined'].includes(changeMode)&&<label>More built-up land: <b>+{urban}%</b><input type="range" min="0" max="50" step="5" value={urban} onChange={e=>setUrban(Number(e.target.value))}/></label>}
+    {['weights','combined'].includes(changeMode)&&<div className="weight-grid">{Object.entries(weights).map(([k,v])=><label key={k}>{factorNames[k]}: <b>{Math.round(v*100)}%</b><input type="range" min="0" max="50" step="5" value={Math.round(v*100)} onChange={e=>setWeights(w=>({...w,[k]:+e.target.value/100}))}/></label>)}</div>}
+    <div className="future-actions"><button className="plain-btn" onClick={reset}><RotateCcw size={15}/> Reset</button><button className="hero-button" onClick={()=>setTab('water')}>View results <ArrowRight size={16}/></button></div>
+   </section><section className="panel future-explain"><h2>How does this help?</h2><p>Rainfall and buildings can change over time. Use this page to see how different conditions may change the scores and which areas appear more suitable.</p><div className="future-example"><b>Example</b><p>Try 20% less rainfall, then open Water scoring and see if the scores change.</p></div><p className="small-info">These controls let us test possible changes. They don't predict future groundwater levels.</p></section></div>
+  </main>}
+ </div>
+}

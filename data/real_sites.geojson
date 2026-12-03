@@ -1,0 +1,6881 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "dataset_status": "OBSERVED_INPUTS_UNVALIDATED_INDEX",
+    "real_inputs": true,
+    "region_label": "Hyderabad study area (rectangular pilot)",
+    "sources_used": [
+      "geology",
+      "landcover",
+      "rainfall",
+      "slope",
+      "soil"
+    ],
+    "sources_missing": [],
+    "warning": "Preliminary environmental screening only; site assessment requires geology and ground checks.",
+    "source_manifest_path": "data/raw/download_manifest.json",
+    "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+    "spatial_caution": "CHIRPS approx 5.5 km; SoilGrids 250 m; WorldCover 10 m; NASADEM approx 30 m; grid cells do not increase source accuracy.",
+    "geology_method": "Score rock/recharge factor only when TGRAC LG_4 explicitly reports a single good/moderate/poor grade. Otherwise show rock description without a rating."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.345,
+              17.27
+            ],
+            [
+              78.345,
+              17.305
+            ],
+            [
+              78.31,
+              17.305
+            ],
+            [
+              78.31,
+              17.27
+            ],
+            [
+              78.345,
+              17.27
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0101",
+        "name": "Area near 17.288\u00b0N, 78.328\u00b0E",
+        "centroid": [
+          78.3275,
+          17.2875
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.3441666666666666,
+          "slope": 0.8793968319892883,
+          "landcover": 0.6,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 1.81,
+          "landcover_worldcover_2021_class": 40,
+          "landcover_label": "Cropland",
+          "builtup_fraction_in_cell": 0.032,
+          "soil_sand_pct_0_5cm": 4.37,
+          "soil_clay_pct_0_5cm": 3.07,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.38,
+              17.27
+            ],
+            [
+              78.38,
+              17.305
+            ],
+            [
+              78.345,
+              17.305
+            ],
+            [
+              78.345,
+              17.27
+            ],
+            [
+              78.38,
+              17.27
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0102",
+        "name": "Area near 17.288\u00b0N, 78.362\u00b0E",
+        "centroid": [
+          78.3625,
+          17.2875
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34199999999999997,
+          "slope": 0.8668477137883505,
+          "landcover": 0.6,
+          "geology": 0.25
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.0,
+          "landcover_worldcover_2021_class": 40,
+          "landcover_label": "Cropland",
+          "builtup_fraction_in_cell": 0.053,
+          "soil_sand_pct_0_5cm": 4.21,
+          "soil_clay_pct_0_5cm": 3.17,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "POOR",
+          "aquifer_material": "FR + FIR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.41499999999999,
+              17.27
+            ],
+            [
+              78.41499999999999,
+              17.305
+            ],
+            [
+              78.38,
+              17.305
+            ],
+            [
+              78.38,
+              17.27
+            ],
+            [
+              78.41499999999999,
+              17.27
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0103",
+        "name": "Area near 17.288\u00b0N, 78.397\u00b0E",
+        "centroid": [
+          78.3975,
+          17.2875
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34958333333333336,
+          "slope": 0.8252111275990804,
+          "landcover": 0.65,
+          "geology": null
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.62,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.15,
+          "soil_sand_pct_0_5cm": 4.83,
+          "soil_clay_pct_0_5cm": 2.88,
+          "rock_type": "DOLERITE DYKE (103)",
+          "recharge_conditions": " ",
+          "aquifer_material": " ",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover"
+        ],
+        "missing_sources": [
+          "geology"
+        ],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.44999999999999,
+              17.27
+            ],
+            [
+              78.44999999999999,
+              17.305
+            ],
+            [
+              78.41499999999999,
+              17.305
+            ],
+            [
+              78.41499999999999,
+              17.27
+            ],
+            [
+              78.44999999999999,
+              17.27
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0104",
+        "name": "Area near 17.288\u00b0N, 78.432\u00b0E",
+        "centroid": [
+          78.4325,
+          17.2875
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.356,
+          "slope": 0.840071725845337,
+          "landcover": 0.65,
+          "geology": null
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.4,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.308,
+          "soil_sand_pct_0_5cm": 5.32,
+          "soil_clay_pct_0_5cm": 2.6,
+          "rock_type": "CLOSEPET GRANITE (811)",
+          "recharge_conditions": "LIMITED",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover"
+        ],
+        "missing_sources": [
+          "geology"
+        ],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.48499999999999,
+              17.27
+            ],
+            [
+              78.48499999999999,
+              17.305
+            ],
+            [
+              78.44999999999999,
+              17.305
+            ],
+            [
+              78.44999999999999,
+              17.27
+            ],
+            [
+              78.48499999999999,
+              17.27
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0105",
+        "name": "Area near 17.288\u00b0N, 78.467\u00b0E",
+        "centroid": [
+          78.4675,
+          17.2875
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.35862499999999997,
+          "slope": 0.8120662212371826,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.82,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.459,
+          "soil_sand_pct_0_5cm": 5.62,
+          "soil_clay_pct_0_5cm": 2.58,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.51999999999998,
+              17.27
+            ],
+            [
+              78.51999999999998,
+              17.305
+            ],
+            [
+              78.48499999999999,
+              17.305
+            ],
+            [
+              78.48499999999999,
+              17.27
+            ],
+            [
+              78.51999999999998,
+              17.27
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0106",
+        "name": "Area near 17.288\u00b0N, 78.502\u00b0E",
+        "centroid": [
+          78.5025,
+          17.2875
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.35816666666666663,
+          "slope": 0.8179890473683675,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.73,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.247,
+          "soil_sand_pct_0_5cm": 5.52,
+          "soil_clay_pct_0_5cm": 2.54,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.55499999999998,
+              17.27
+            ],
+            [
+              78.55499999999998,
+              17.305
+            ],
+            [
+              78.51999999999998,
+              17.305
+            ],
+            [
+              78.51999999999998,
+              17.27
+            ],
+            [
+              78.55499999999998,
+              17.27
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0107",
+        "name": "Area near 17.288\u00b0N, 78.537\u00b0E",
+        "centroid": [
+          78.5375,
+          17.2875
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.347125,
+          "slope": 0.8526222070058187,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.21,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.294,
+          "soil_sand_pct_0_5cm": 4.74,
+          "soil_clay_pct_0_5cm": 3.08,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.58999999999997,
+              17.27
+            ],
+            [
+              78.58999999999997,
+              17.305
+            ],
+            [
+              78.55499999999998,
+              17.305
+            ],
+            [
+              78.55499999999998,
+              17.27
+            ],
+            [
+              78.58999999999997,
+              17.27
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0108",
+        "name": "Area near 17.288\u00b0N, 78.572\u00b0E",
+        "centroid": [
+          78.5725,
+          17.2875
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.338,
+          "slope": 0.8539850076039632,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.19,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.236,
+          "soil_sand_pct_0_5cm": 4.05,
+          "soil_clay_pct_0_5cm": 3.49,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.62499999999997,
+              17.27
+            ],
+            [
+              78.62499999999997,
+              17.305
+            ],
+            [
+              78.58999999999997,
+              17.305
+            ],
+            [
+              78.58999999999997,
+              17.27
+            ],
+            [
+              78.62499999999997,
+              17.27
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0109",
+        "name": "Area near 17.288\u00b0N, 78.607\u00b0E",
+        "centroid": [
+          78.6075,
+          17.2875
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.33999999999999997,
+          "slope": 0.8508431673049927,
+          "landcover": 0.6,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.24,
+          "landcover_worldcover_2021_class": 40,
+          "landcover_label": "Cropland",
+          "builtup_fraction_in_cell": 0.178,
+          "soil_sand_pct_0_5cm": 4.17,
+          "soil_clay_pct_0_5cm": 3.37,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.65,
+              17.27
+            ],
+            [
+              78.65,
+              17.305
+            ],
+            [
+              78.62499999999997,
+              17.305
+            ],
+            [
+              78.62499999999997,
+              17.27
+            ],
+            [
+              78.65,
+              17.27
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0110",
+        "name": "Area near 17.288\u00b0N, 78.637\u00b0E",
+        "centroid": [
+          78.6375,
+          17.2875
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.3416666666666667,
+          "slope": 0.8437921047210694,
+          "landcover": 0.6,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.34,
+          "landcover_worldcover_2021_class": 40,
+          "landcover_label": "Cropland",
+          "builtup_fraction_in_cell": 0.089,
+          "soil_sand_pct_0_5cm": 4.19,
+          "soil_clay_pct_0_5cm": 3.19,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.345,
+              17.305
+            ],
+            [
+              78.345,
+              17.34
+            ],
+            [
+              78.31,
+              17.34
+            ],
+            [
+              78.31,
+              17.305
+            ],
+            [
+              78.345,
+              17.305
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0201",
+        "name": "Area near 17.322\u00b0N, 78.328\u00b0E",
+        "centroid": [
+          78.3275,
+          17.3225
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.3433333333333334,
+          "slope": 0.8663897037506103,
+          "landcover": 0.6,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.0,
+          "landcover_worldcover_2021_class": 40,
+          "landcover_label": "Cropland",
+          "builtup_fraction_in_cell": 0.061,
+          "soil_sand_pct_0_5cm": 4.31,
+          "soil_clay_pct_0_5cm": 3.11,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.38,
+              17.305
+            ],
+            [
+              78.38,
+              17.34
+            ],
+            [
+              78.345,
+              17.34
+            ],
+            [
+              78.345,
+              17.305
+            ],
+            [
+              78.38,
+              17.305
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0202",
+        "name": "Area near 17.322\u00b0N, 78.362\u00b0E",
+        "centroid": [
+          78.3625,
+          17.3225
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.342125,
+          "slope": 0.924528960386912,
+          "landcover": 0.0,
+          "geology": null
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority water/wetland (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 1.13,
+          "landcover_worldcover_2021_class": 80,
+          "landcover_label": "Permanent water",
+          "builtup_fraction_in_cell": 0.091,
+          "soil_sand_pct_0_5cm": 4.21,
+          "soil_clay_pct_0_5cm": 3.16,
+          "rock_type": " ",
+          "recharge_conditions": " ",
+          "aquifer_material": " ",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover"
+        ],
+        "missing_sources": [
+          "geology"
+        ],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.41499999999999,
+              17.305
+            ],
+            [
+              78.41499999999999,
+              17.34
+            ],
+            [
+              78.38,
+              17.34
+            ],
+            [
+              78.38,
+              17.305
+            ],
+            [
+              78.41499999999999,
+              17.305
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0203",
+        "name": "Area near 17.322\u00b0N, 78.397\u00b0E",
+        "centroid": [
+          78.3975,
+          17.3225
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34550000000000003,
+          "slope": 0.8112931330998738,
+          "landcover": 0.5,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.83,
+          "landcover_worldcover_2021_class": 10,
+          "landcover_label": "Tree cover",
+          "builtup_fraction_in_cell": 0.222,
+          "soil_sand_pct_0_5cm": 4.8,
+          "soil_clay_pct_0_5cm": 3.34,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.44999999999999,
+              17.305
+            ],
+            [
+              78.44999999999999,
+              17.34
+            ],
+            [
+              78.41499999999999,
+              17.34
+            ],
+            [
+              78.41499999999999,
+              17.305
+            ],
+            [
+              78.44999999999999,
+              17.305
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0204",
+        "name": "Area near 17.322\u00b0N, 78.432\u00b0E",
+        "centroid": [
+          78.4325,
+          17.3225
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34608333333333335,
+          "slope": 0.8269471168518067,
+          "landcover": 0.0,
+          "geology": null
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.6,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.586,
+          "soil_sand_pct_0_5cm": 4.84,
+          "soil_clay_pct_0_5cm": 3.31,
+          "rock_type": "CLOSEPET GRANITE (811)",
+          "recharge_conditions": "LIMITED",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover"
+        ],
+        "missing_sources": [
+          "geology"
+        ],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.48499999999999,
+              17.305
+            ],
+            [
+              78.48499999999999,
+              17.34
+            ],
+            [
+              78.44999999999999,
+              17.34
+            ],
+            [
+              78.44999999999999,
+              17.305
+            ],
+            [
+              78.48499999999999,
+              17.305
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0205",
+        "name": "Area near 17.322\u00b0N, 78.467\u00b0E",
+        "centroid": [
+          78.4675,
+          17.3225
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.35129166666666667,
+          "slope": 0.8180780410766602,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.73,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.809,
+          "soil_sand_pct_0_5cm": 5.25,
+          "soil_clay_pct_0_5cm": 3.09,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.51999999999998,
+              17.305
+            ],
+            [
+              78.51999999999998,
+              17.34
+            ],
+            [
+              78.48499999999999,
+              17.34
+            ],
+            [
+              78.48499999999999,
+              17.305
+            ],
+            [
+              78.51999999999998,
+              17.305
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0206",
+        "name": "Area near 17.322\u00b0N, 78.502\u00b0E",
+        "centroid": [
+          78.5025,
+          17.3225
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.3489583333333333,
+          "slope": 0.8423988024393717,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.36,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.561,
+          "soil_sand_pct_0_5cm": 5.04,
+          "soil_clay_pct_0_5cm": 3.17,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.55499999999998,
+              17.305
+            ],
+            [
+              78.55499999999998,
+              17.34
+            ],
+            [
+              78.51999999999998,
+              17.34
+            ],
+            [
+              78.51999999999998,
+              17.305
+            ],
+            [
+              78.55499999999998,
+              17.305
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0207",
+        "name": "Area near 17.322\u00b0N, 78.537\u00b0E",
+        "centroid": [
+          78.5375,
+          17.3225
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34741666666666665,
+          "slope": 0.8455632050832113,
+          "landcover": 0.0,
+          "geology": 0.25
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.32,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.83,
+          "soil_sand_pct_0_5cm": 4.84,
+          "soil_clay_pct_0_5cm": 3.15,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "POOR",
+          "aquifer_material": "FR + FIR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.58999999999997,
+              17.305
+            ],
+            [
+              78.58999999999997,
+              17.34
+            ],
+            [
+              78.55499999999998,
+              17.34
+            ],
+            [
+              78.55499999999998,
+              17.305
+            ],
+            [
+              78.58999999999997,
+              17.305
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0208",
+        "name": "Area near 17.322\u00b0N, 78.572\u00b0E",
+        "centroid": [
+          78.5725,
+          17.3225
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34700000000000003,
+          "slope": 0.8497142632802328,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.25,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.655,
+          "soil_sand_pct_0_5cm": 4.77,
+          "soil_clay_pct_0_5cm": 3.13,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.62499999999997,
+              17.305
+            ],
+            [
+              78.62499999999997,
+              17.34
+            ],
+            [
+              78.58999999999997,
+              17.34
+            ],
+            [
+              78.58999999999997,
+              17.305
+            ],
+            [
+              78.62499999999997,
+              17.305
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0209",
+        "name": "Area near 17.322\u00b0N, 78.607\u00b0E",
+        "centroid": [
+          78.6075,
+          17.3225
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.3423333333333333,
+          "slope": 0.8526747067769369,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.21,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.507,
+          "soil_sand_pct_0_5cm": 4.41,
+          "soil_clay_pct_0_5cm": 3.33,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.65,
+              17.305
+            ],
+            [
+              78.65,
+              17.34
+            ],
+            [
+              78.62499999999997,
+              17.34
+            ],
+            [
+              78.62499999999997,
+              17.305
+            ],
+            [
+              78.65,
+              17.305
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0210",
+        "name": "Area near 17.323\u00b0N, 78.637\u00b0E",
+        "centroid": [
+          78.6375,
+          17.3225
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34008333333333335,
+          "slope": 0.8571189800898233,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.14,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.259,
+          "soil_sand_pct_0_5cm": 4.18,
+          "soil_clay_pct_0_5cm": 3.38,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.345,
+              17.34
+            ],
+            [
+              78.345,
+              17.375
+            ],
+            [
+              78.31,
+              17.375
+            ],
+            [
+              78.31,
+              17.34
+            ],
+            [
+              78.345,
+              17.34
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0301",
+        "name": "Area near 17.357\u00b0N, 78.328\u00b0E",
+        "centroid": [
+          78.3275,
+          17.3575
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.3450833333333333,
+          "slope": 0.8552154064178467,
+          "landcover": 0.5,
+          "geology": 0.25
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.17,
+          "landcover_worldcover_2021_class": 10,
+          "landcover_label": "Tree cover",
+          "builtup_fraction_in_cell": 0.063,
+          "soil_sand_pct_0_5cm": 4.47,
+          "soil_clay_pct_0_5cm": 3.06,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "POOR",
+          "aquifer_material": "FR + FIR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.38,
+              17.34
+            ],
+            [
+              78.38,
+              17.375
+            ],
+            [
+              78.345,
+              17.375
+            ],
+            [
+              78.345,
+              17.34
+            ],
+            [
+              78.38,
+              17.34
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0302",
+        "name": "Area near 17.357\u00b0N, 78.362\u00b0E",
+        "centroid": [
+          78.3625,
+          17.3575
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.3451666666666667,
+          "slope": 0.8183636824289957,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.72,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.213,
+          "soil_sand_pct_0_5cm": 4.66,
+          "soil_clay_pct_0_5cm": 3.24,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.41499999999999,
+              17.34
+            ],
+            [
+              78.41499999999999,
+              17.375
+            ],
+            [
+              78.38,
+              17.375
+            ],
+            [
+              78.38,
+              17.34
+            ],
+            [
+              78.41499999999999,
+              17.34
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0303",
+        "name": "Area near 17.357\u00b0N, 78.397\u00b0E",
+        "centroid": [
+          78.3975,
+          17.3575
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.3443333333333333,
+          "slope": 0.8356115500132243,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.47,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.51,
+          "soil_sand_pct_0_5cm": 4.63,
+          "soil_clay_pct_0_5cm": 3.31,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.44999999999999,
+              17.34
+            ],
+            [
+              78.44999999999999,
+              17.375
+            ],
+            [
+              78.41499999999999,
+              17.375
+            ],
+            [
+              78.41499999999999,
+              17.34
+            ],
+            [
+              78.44999999999999,
+              17.34
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0304",
+        "name": "Area near 17.357\u00b0N, 78.432\u00b0E",
+        "centroid": [
+          78.4325,
+          17.3575
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34591666666666665,
+          "slope": 0.8331043402353923,
+          "landcover": 0.0,
+          "geology": null
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.5,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.699,
+          "soil_sand_pct_0_5cm": 4.72,
+          "soil_clay_pct_0_5cm": 3.21,
+          "rock_type": "CLOSEPET GRANITE (811)",
+          "recharge_conditions": "LIMITED",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover"
+        ],
+        "missing_sources": [
+          "geology"
+        ],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.48499999999999,
+              17.34
+            ],
+            [
+              78.48499999999999,
+              17.375
+            ],
+            [
+              78.44999999999999,
+              17.375
+            ],
+            [
+              78.44999999999999,
+              17.34
+            ],
+            [
+              78.48499999999999,
+              17.34
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0305",
+        "name": "Area near 17.357\u00b0N, 78.467\u00b0E",
+        "centroid": [
+          78.4675,
+          17.3575
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34400000000000003,
+          "slope": 0.8655689557393392,
+          "landcover": 0.0,
+          "geology": null
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.02,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.912,
+          "soil_sand_pct_0_5cm": 4.47,
+          "soil_clay_pct_0_5cm": 3.19,
+          "rock_type": "CLOSEPET GRANITE (811)",
+          "recharge_conditions": "LIMITED",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover"
+        ],
+        "missing_sources": [
+          "geology"
+        ],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.51999999999998,
+              17.34
+            ],
+            [
+              78.51999999999998,
+              17.375
+            ],
+            [
+              78.48499999999999,
+              17.375
+            ],
+            [
+              78.48499999999999,
+              17.34
+            ],
+            [
+              78.51999999999998,
+              17.34
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0306",
+        "name": "Area near 17.357\u00b0N, 78.502\u00b0E",
+        "centroid": [
+          78.5025,
+          17.3575
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": null,
+          "slope": 0.8630796273549398,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.05,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.916,
+          "soil_sand_pct_0_5cm": null,
+          "soil_clay_pct_0_5cm": null,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [
+          "soil"
+        ],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.55499999999998,
+              17.34
+            ],
+            [
+              78.55499999999998,
+              17.375
+            ],
+            [
+              78.51999999999998,
+              17.375
+            ],
+            [
+              78.51999999999998,
+              17.34
+            ],
+            [
+              78.55499999999998,
+              17.34
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0307",
+        "name": "Area near 17.357\u00b0N, 78.537\u00b0E",
+        "centroid": [
+          78.5375,
+          17.3575
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": null,
+          "slope": 0.8609786987304687,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.09,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.926,
+          "soil_sand_pct_0_5cm": null,
+          "soil_clay_pct_0_5cm": null,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [
+          "soil"
+        ],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.58999999999997,
+              17.34
+            ],
+            [
+              78.58999999999997,
+              17.375
+            ],
+            [
+              78.55499999999998,
+              17.375
+            ],
+            [
+              78.55499999999998,
+              17.34
+            ],
+            [
+              78.58999999999997,
+              17.34
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0308",
+        "name": "Area near 17.357\u00b0N, 78.572\u00b0E",
+        "centroid": [
+          78.5725,
+          17.3575
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.3443333333333333,
+          "slope": 0.8507695992787679,
+          "landcover": 0.0,
+          "geology": 0.25
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.24,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.562,
+          "soil_sand_pct_0_5cm": 4.65,
+          "soil_clay_pct_0_5cm": 3.33,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "POOR",
+          "aquifer_material": "FR + FIR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.62499999999997,
+              17.34
+            ],
+            [
+              78.62499999999997,
+              17.375
+            ],
+            [
+              78.58999999999997,
+              17.375
+            ],
+            [
+              78.58999999999997,
+              17.34
+            ],
+            [
+              78.62499999999997,
+              17.34
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0309",
+        "name": "Area near 17.357\u00b0N, 78.607\u00b0E",
+        "centroid": [
+          78.6075,
+          17.3575
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.33991666666666664,
+          "slope": 0.8435275077819824,
+          "landcover": 0.65,
+          "geology": 0.25
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.35,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.115,
+          "soil_sand_pct_0_5cm": 4.22,
+          "soil_clay_pct_0_5cm": 3.44,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "POOR",
+          "aquifer_material": "FR + FIR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.65,
+              17.34
+            ],
+            [
+              78.65,
+              17.375
+            ],
+            [
+              78.62499999999997,
+              17.375
+            ],
+            [
+              78.62499999999997,
+              17.34
+            ],
+            [
+              78.65,
+              17.34
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0310",
+        "name": "Area near 17.358\u00b0N, 78.637\u00b0E",
+        "centroid": [
+          78.6375,
+          17.3575
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.336625,
+          "slope": 0.8424320220947266,
+          "landcover": 0.65,
+          "geology": 0.25
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.36,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.107,
+          "soil_sand_pct_0_5cm": 3.96,
+          "soil_clay_pct_0_5cm": 3.56,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "POOR",
+          "aquifer_material": "FR + FIR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.345,
+              17.375
+            ],
+            [
+              78.345,
+              17.41
+            ],
+            [
+              78.31,
+              17.41
+            ],
+            [
+              78.31,
+              17.375
+            ],
+            [
+              78.345,
+              17.375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0401",
+        "name": "Area near 17.392\u00b0N, 78.328\u00b0E",
+        "centroid": [
+          78.3275,
+          17.3925
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34791666666666665,
+          "slope": 0.8108580112457275,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.84,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.297,
+          "soil_sand_pct_0_5cm": 4.73,
+          "soil_clay_pct_0_5cm": 2.98,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.38,
+              17.375
+            ],
+            [
+              78.38,
+              17.41
+            ],
+            [
+              78.345,
+              17.41
+            ],
+            [
+              78.345,
+              17.375
+            ],
+            [
+              78.38,
+              17.375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0402",
+        "name": "Area near 17.392\u00b0N, 78.362\u00b0E",
+        "centroid": [
+          78.3625,
+          17.3925
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34791666666666665,
+          "slope": 0.8191788911819458,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.71,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.491,
+          "soil_sand_pct_0_5cm": 4.95,
+          "soil_clay_pct_0_5cm": 3.2,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.41499999999999,
+              17.375
+            ],
+            [
+              78.41499999999999,
+              17.41
+            ],
+            [
+              78.38,
+              17.41
+            ],
+            [
+              78.38,
+              17.375
+            ],
+            [
+              78.41499999999999,
+              17.375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0403",
+        "name": "Area near 17.392\u00b0N, 78.397\u00b0E",
+        "centroid": [
+          78.3975,
+          17.3925
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34775000000000006,
+          "slope": 0.8210260232289632,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.68,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.616,
+          "soil_sand_pct_0_5cm": 4.98,
+          "soil_clay_pct_0_5cm": 3.25,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.44999999999999,
+              17.375
+            ],
+            [
+              78.44999999999999,
+              17.41
+            ],
+            [
+              78.41499999999999,
+              17.41
+            ],
+            [
+              78.41499999999999,
+              17.375
+            ],
+            [
+              78.44999999999999,
+              17.375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0404",
+        "name": "Area near 17.392\u00b0N, 78.432\u00b0E",
+        "centroid": [
+          78.4325,
+          17.3925
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.35258333333333336,
+          "slope": 0.8304474671681722,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.54,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.756,
+          "soil_sand_pct_0_5cm": 5.22,
+          "soil_clay_pct_0_5cm": 2.91,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.48499999999999,
+              17.375
+            ],
+            [
+              78.48499999999999,
+              17.41
+            ],
+            [
+              78.44999999999999,
+              17.41
+            ],
+            [
+              78.44999999999999,
+              17.375
+            ],
+            [
+              78.48499999999999,
+              17.375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0405",
+        "name": "Area near 17.392\u00b0N, 78.467\u00b0E",
+        "centroid": [
+          78.4675,
+          17.3925
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": null,
+          "slope": 0.833757503827413,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.49,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.889,
+          "soil_sand_pct_0_5cm": null,
+          "soil_clay_pct_0_5cm": null,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [
+          "soil"
+        ],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.51999999999998,
+              17.375
+            ],
+            [
+              78.51999999999998,
+              17.41
+            ],
+            [
+              78.48499999999999,
+              17.41
+            ],
+            [
+              78.48499999999999,
+              17.375
+            ],
+            [
+              78.51999999999998,
+              17.375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0406",
+        "name": "Area near 17.392\u00b0N, 78.502\u00b0E",
+        "centroid": [
+          78.5025,
+          17.3925
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34308333333333335,
+          "slope": 0.8485470771789551,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.27,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.845,
+          "soil_sand_pct_0_5cm": 4.25,
+          "soil_clay_pct_0_5cm": 3.08,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.55499999999998,
+              17.375
+            ],
+            [
+              78.55499999999998,
+              17.41
+            ],
+            [
+              78.51999999999998,
+              17.41
+            ],
+            [
+              78.51999999999998,
+              17.375
+            ],
+            [
+              78.55499999999998,
+              17.375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0407",
+        "name": "Area near 17.392\u00b0N, 78.537\u00b0E",
+        "centroid": [
+          78.5375,
+          17.3925
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.3435416666666667,
+          "slope": 0.8502568960189819,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.25,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.592,
+          "soil_sand_pct_0_5cm": 4.43,
+          "soil_clay_pct_0_5cm": 3.21,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.58999999999997,
+              17.375
+            ],
+            [
+              78.58999999999997,
+              17.41
+            ],
+            [
+              78.55499999999998,
+              17.41
+            ],
+            [
+              78.55499999999998,
+              17.375
+            ],
+            [
+              78.58999999999997,
+              17.375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0408",
+        "name": "Area near 17.392\u00b0N, 78.572\u00b0E",
+        "centroid": [
+          78.5725,
+          17.3925
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.3422916666666667,
+          "slope": 0.8605725526809692,
+          "landcover": 0.0,
+          "geology": 0.75
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.09,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.504,
+          "soil_sand_pct_0_5cm": 4.33,
+          "soil_clay_pct_0_5cm": 3.25,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "GOOD",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.62499999999997,
+              17.375
+            ],
+            [
+              78.62499999999997,
+              17.41
+            ],
+            [
+              78.58999999999997,
+              17.41
+            ],
+            [
+              78.58999999999997,
+              17.375
+            ],
+            [
+              78.62499999999997,
+              17.375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0409",
+        "name": "Area near 17.392\u00b0N, 78.607\u00b0E",
+        "centroid": [
+          78.6075,
+          17.3925
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34287500000000004,
+          "slope": 0.8404541015625,
+          "landcover": 0.0,
+          "geology": 0.75
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.39,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.365,
+          "soil_sand_pct_0_5cm": 4.46,
+          "soil_clay_pct_0_5cm": 3.31,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "GOOD",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.65,
+              17.375
+            ],
+            [
+              78.65,
+              17.41
+            ],
+            [
+              78.62499999999997,
+              17.41
+            ],
+            [
+              78.62499999999997,
+              17.375
+            ],
+            [
+              78.65,
+              17.375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0410",
+        "name": "Area near 17.392\u00b0N, 78.637\u00b0E",
+        "centroid": [
+          78.6375,
+          17.3925
+        ],
+        "factors": {
+          "rainfall": 0.8847444444444444,
+          "soil": 0.34170833333333334,
+          "slope": 0.8365736325581868,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1096.27,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.45,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.109,
+          "soil_sand_pct_0_5cm": 4.39,
+          "soil_clay_pct_0_5cm": 3.38,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.345,
+              17.41
+            ],
+            [
+              78.345,
+              17.445
+            ],
+            [
+              78.31,
+              17.445
+            ],
+            [
+              78.31,
+              17.41
+            ],
+            [
+              78.345,
+              17.41
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0501",
+        "name": "Area near 17.428\u00b0N, 78.328\u00b0E",
+        "centroid": [
+          78.3275,
+          17.4275
+        ],
+        "factors": {
+          "rainfall": 0.9078111111111111,
+          "soil": 0.35333333333333333,
+          "slope": 0.8072889804840088,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1117.03,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.89,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.319,
+          "soil_sand_pct_0_5cm": 5.21,
+          "soil_clay_pct_0_5cm": 2.81,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.38,
+              17.41
+            ],
+            [
+              78.38,
+              17.445
+            ],
+            [
+              78.345,
+              17.445
+            ],
+            [
+              78.345,
+              17.41
+            ],
+            [
+              78.38,
+              17.41
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0502",
+        "name": "Area near 17.428\u00b0N, 78.362\u00b0E",
+        "centroid": [
+          78.3625,
+          17.4275
+        ],
+        "factors": {
+          "rainfall": 0.9078111111111111,
+          "soil": 0.3638333333333333,
+          "slope": 0.7896385669708252,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1117.03,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 3.16,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.502,
+          "soil_sand_pct_0_5cm": 6.0,
+          "soil_clay_pct_0_5cm": 2.34,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.41499999999999,
+              17.41
+            ],
+            [
+              78.41499999999999,
+              17.445
+            ],
+            [
+              78.38,
+              17.445
+            ],
+            [
+              78.38,
+              17.41
+            ],
+            [
+              78.41499999999999,
+              17.41
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0503",
+        "name": "Area near 17.428\u00b0N, 78.397\u00b0E",
+        "centroid": [
+          78.3975,
+          17.4275
+        ],
+        "factors": {
+          "rainfall": 0.9078111111111111,
+          "soil": 0.36174999999999996,
+          "slope": 0.7367785374323528,
+          "landcover": 0.0,
+          "geology": 0.25
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1117.03,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 3.95,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.648,
+          "soil_sand_pct_0_5cm": 5.84,
+          "soil_clay_pct_0_5cm": 2.43,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "POOR",
+          "aquifer_material": "FR + FIR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.44999999999999,
+              17.41
+            ],
+            [
+              78.44999999999999,
+              17.445
+            ],
+            [
+              78.41499999999999,
+              17.445
+            ],
+            [
+              78.41499999999999,
+              17.41
+            ],
+            [
+              78.44999999999999,
+              17.41
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0504",
+        "name": "Area near 17.428\u00b0N, 78.432\u00b0E",
+        "centroid": [
+          78.4325,
+          17.4275
+        ],
+        "factors": {
+          "rainfall": 0.9078111111111111,
+          "soil": 0.35220833333333335,
+          "slope": 0.7917898813883464,
+          "landcover": 0.0,
+          "geology": 0.25
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1117.03,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 3.12,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.741,
+          "soil_sand_pct_0_5cm": 5.14,
+          "soil_clay_pct_0_5cm": 2.88,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "POOR",
+          "aquifer_material": "FR + FIR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.48499999999999,
+              17.41
+            ],
+            [
+              78.48499999999999,
+              17.445
+            ],
+            [
+              78.44999999999999,
+              17.445
+            ],
+            [
+              78.44999999999999,
+              17.41
+            ],
+            [
+              78.48499999999999,
+              17.41
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0505",
+        "name": "Area near 17.428\u00b0N, 78.467\u00b0E",
+        "centroid": [
+          78.4675,
+          17.4275
+        ],
+        "factors": {
+          "rainfall": 0.9078111111111111,
+          "soil": 0.34320833333333334,
+          "slope": 0.8630619923273722,
+          "landcover": 0.0,
+          "geology": null
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1117.03,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.05,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.503,
+          "soil_sand_pct_0_5cm": 4.35,
+          "soil_clay_pct_0_5cm": 3.17,
+          "rock_type": " ",
+          "recharge_conditions": " ",
+          "aquifer_material": " ",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover"
+        ],
+        "missing_sources": [
+          "geology"
+        ],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.51999999999998,
+              17.41
+            ],
+            [
+              78.51999999999998,
+              17.445
+            ],
+            [
+              78.48499999999999,
+              17.445
+            ],
+            [
+              78.48499999999999,
+              17.41
+            ],
+            [
+              78.51999999999998,
+              17.41
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0506",
+        "name": "Area near 17.428\u00b0N, 78.502\u00b0E",
+        "centroid": [
+          78.5025,
+          17.4275
+        ],
+        "factors": {
+          "rainfall": 0.9078111111111111,
+          "soil": null,
+          "slope": 0.8428990840911865,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1117.03,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.36,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.87,
+          "soil_sand_pct_0_5cm": null,
+          "soil_clay_pct_0_5cm": null,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [
+          "soil"
+        ],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.55499999999998,
+              17.41
+            ],
+            [
+              78.55499999999998,
+              17.445
+            ],
+            [
+              78.51999999999998,
+              17.445
+            ],
+            [
+              78.51999999999998,
+              17.41
+            ],
+            [
+              78.55499999999998,
+              17.41
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0507",
+        "name": "Area near 17.428\u00b0N, 78.537\u00b0E",
+        "centroid": [
+          78.5375,
+          17.4275
+        ],
+        "factors": {
+          "rainfall": 0.9078111111111111,
+          "soil": 0.34791666666666665,
+          "slope": 0.8442368268966675,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1117.03,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.34,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.585,
+          "soil_sand_pct_0_5cm": 4.81,
+          "soil_clay_pct_0_5cm": 3.06,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.58999999999997,
+              17.41
+            ],
+            [
+              78.58999999999997,
+              17.445
+            ],
+            [
+              78.55499999999998,
+              17.445
+            ],
+            [
+              78.55499999999998,
+              17.41
+            ],
+            [
+              78.58999999999997,
+              17.41
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0508",
+        "name": "Area near 17.428\u00b0N, 78.572\u00b0E",
+        "centroid": [
+          78.5725,
+          17.4275
+        ],
+        "factors": {
+          "rainfall": 0.9078111111111111,
+          "soil": 0.3484166666666667,
+          "slope": 0.8392595132191976,
+          "landcover": 0.0,
+          "geology": null
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1117.03,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.41,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.742,
+          "soil_sand_pct_0_5cm": 5.06,
+          "soil_clay_pct_0_5cm": 3.25,
+          "rock_type": " ",
+          "recharge_conditions": " ",
+          "aquifer_material": " ",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover"
+        ],
+        "missing_sources": [
+          "geology"
+        ],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.62499999999997,
+              17.41
+            ],
+            [
+              78.62499999999997,
+              17.445
+            ],
+            [
+              78.58999999999997,
+              17.445
+            ],
+            [
+              78.58999999999997,
+              17.41
+            ],
+            [
+              78.62499999999997,
+              17.41
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0509",
+        "name": "Area near 17.428\u00b0N, 78.607\u00b0E",
+        "centroid": [
+          78.6075,
+          17.4275
+        ],
+        "factors": {
+          "rainfall": 0.9078111111111111,
+          "soil": 0.3426666666666666,
+          "slope": 0.8380927880605062,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1117.03,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.43,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.352,
+          "soil_sand_pct_0_5cm": 4.44,
+          "soil_clay_pct_0_5cm": 3.32,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.65,
+              17.41
+            ],
+            [
+              78.65,
+              17.445
+            ],
+            [
+              78.62499999999997,
+              17.445
+            ],
+            [
+              78.62499999999997,
+              17.41
+            ],
+            [
+              78.65,
+              17.41
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0510",
+        "name": "Area near 17.427\u00b0N, 78.637\u00b0E",
+        "centroid": [
+          78.6375,
+          17.4275
+        ],
+        "factors": {
+          "rainfall": 0.9078111111111111,
+          "soil": 0.3441666666666666,
+          "slope": 0.8305862506230672,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1117.03,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.54,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.286,
+          "soil_sand_pct_0_5cm": 4.49,
+          "soil_clay_pct_0_5cm": 3.19,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.345,
+              17.445
+            ],
+            [
+              78.345,
+              17.48
+            ],
+            [
+              78.31,
+              17.48
+            ],
+            [
+              78.31,
+              17.445
+            ],
+            [
+              78.345,
+              17.445
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0601",
+        "name": "Area near 17.462\u00b0N, 78.328\u00b0E",
+        "centroid": [
+          78.3275,
+          17.4625
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35479166666666667,
+          "slope": 0.8347155412038167,
+          "landcover": 0.5,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.48,
+          "landcover_worldcover_2021_class": 10,
+          "landcover_label": "Tree cover",
+          "builtup_fraction_in_cell": 0.269,
+          "soil_sand_pct_0_5cm": 5.34,
+          "soil_clay_pct_0_5cm": 2.77,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.38,
+              17.445
+            ],
+            [
+              78.38,
+              17.48
+            ],
+            [
+              78.345,
+              17.48
+            ],
+            [
+              78.345,
+              17.445
+            ],
+            [
+              78.38,
+              17.445
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0602",
+        "name": "Area near 17.462\u00b0N, 78.362\u00b0E",
+        "centroid": [
+          78.3625,
+          17.4625
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.358,
+          "slope": 0.8357525666554769,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.46,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.647,
+          "soil_sand_pct_0_5cm": 5.62,
+          "soil_clay_pct_0_5cm": 2.66,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.41499999999999,
+              17.445
+            ],
+            [
+              78.41499999999999,
+              17.48
+            ],
+            [
+              78.38,
+              17.48
+            ],
+            [
+              78.38,
+              17.445
+            ],
+            [
+              78.41499999999999,
+              17.445
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0603",
+        "name": "Area near 17.462\u00b0N, 78.397\u00b0E",
+        "centroid": [
+          78.3975,
+          17.4625
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35975,
+          "slope": 0.8289032936096191,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.57,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.542,
+          "soil_sand_pct_0_5cm": 5.79,
+          "soil_clay_pct_0_5cm": 2.62,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.44999999999999,
+              17.445
+            ],
+            [
+              78.44999999999999,
+              17.48
+            ],
+            [
+              78.41499999999999,
+              17.48
+            ],
+            [
+              78.41499999999999,
+              17.445
+            ],
+            [
+              78.44999999999999,
+              17.445
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0604",
+        "name": "Area near 17.462\u00b0N, 78.432\u00b0E",
+        "centroid": [
+          78.4325,
+          17.4625
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35258333333333336,
+          "slope": 0.8561943054199219,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.16,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.743,
+          "soil_sand_pct_0_5cm": 5.19,
+          "soil_clay_pct_0_5cm": 2.88,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.48499999999999,
+              17.445
+            ],
+            [
+              78.48499999999999,
+              17.48
+            ],
+            [
+              78.44999999999999,
+              17.48
+            ],
+            [
+              78.44999999999999,
+              17.445
+            ],
+            [
+              78.48499999999999,
+              17.445
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0605",
+        "name": "Area near 17.462\u00b0N, 78.467\u00b0E",
+        "centroid": [
+          78.4675,
+          17.4625
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.350625,
+          "slope": 0.8506433963775635,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.24,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.563,
+          "soil_sand_pct_0_5cm": 5.07,
+          "soil_clay_pct_0_5cm": 3.0,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.51999999999998,
+              17.445
+            ],
+            [
+              78.51999999999998,
+              17.48
+            ],
+            [
+              78.48499999999999,
+              17.48
+            ],
+            [
+              78.48499999999999,
+              17.445
+            ],
+            [
+              78.51999999999998,
+              17.445
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0606",
+        "name": "Area near 17.462\u00b0N, 78.502\u00b0E",
+        "centroid": [
+          78.5025,
+          17.4625
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.353,
+          "slope": 0.8299949804941813,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.55,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.628,
+          "soil_sand_pct_0_5cm": 5.24,
+          "soil_clay_pct_0_5cm": 2.88,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.55499999999998,
+              17.445
+            ],
+            [
+              78.55499999999998,
+              17.48
+            ],
+            [
+              78.51999999999998,
+              17.48
+            ],
+            [
+              78.51999999999998,
+              17.445
+            ],
+            [
+              78.55499999999998,
+              17.445
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0607",
+        "name": "Area near 17.462\u00b0N, 78.537\u00b0E",
+        "centroid": [
+          78.5375,
+          17.4625
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35675,
+          "slope": 0.8358084837595622,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.46,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.709,
+          "soil_sand_pct_0_5cm": 5.5,
+          "soil_clay_pct_0_5cm": 2.69,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.58999999999997,
+              17.445
+            ],
+            [
+              78.58999999999997,
+              17.48
+            ],
+            [
+              78.55499999999998,
+              17.48
+            ],
+            [
+              78.55499999999998,
+              17.445
+            ],
+            [
+              78.58999999999997,
+              17.445
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0608",
+        "name": "Area near 17.462\u00b0N, 78.572\u00b0E",
+        "centroid": [
+          78.5725,
+          17.4625
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3531666666666667,
+          "slope": 0.834991725285848,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.48,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.589,
+          "soil_sand_pct_0_5cm": 5.37,
+          "soil_clay_pct_0_5cm": 2.99,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.62499999999997,
+              17.445
+            ],
+            [
+              78.62499999999997,
+              17.48
+            ],
+            [
+              78.58999999999997,
+              17.48
+            ],
+            [
+              78.58999999999997,
+              17.445
+            ],
+            [
+              78.62499999999997,
+              17.445
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0609",
+        "name": "Area near 17.462\u00b0N, 78.607\u00b0E",
+        "centroid": [
+          78.6075,
+          17.4625
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3450416666666667,
+          "slope": 0.8512011528015136,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.23,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.482,
+          "soil_sand_pct_0_5cm": 4.67,
+          "soil_clay_pct_0_5cm": 3.26,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.65,
+              17.445
+            ],
+            [
+              78.65,
+              17.48
+            ],
+            [
+              78.62499999999997,
+              17.48
+            ],
+            [
+              78.62499999999997,
+              17.445
+            ],
+            [
+              78.65,
+              17.445
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0610",
+        "name": "Near Infosys Campus SEZ",
+        "centroid": [
+          78.6375,
+          17.4625
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3439166666666667,
+          "slope": 0.8583072821299235,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.13,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.201,
+          "soil_sand_pct_0_5cm": 4.54,
+          "soil_clay_pct_0_5cm": 3.27,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions.",
+        "place_name_source": "OpenStreetMap / Photon reverse lookup (approximate)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.345,
+              17.48
+            ],
+            [
+              78.345,
+              17.515
+            ],
+            [
+              78.31,
+              17.515
+            ],
+            [
+              78.31,
+              17.48
+            ],
+            [
+              78.345,
+              17.48
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0701",
+        "name": "Area near 17.498\u00b0N, 78.328\u00b0E",
+        "centroid": [
+          78.3275,
+          17.4975
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.36033333333333334,
+          "slope": 0.8445518732070922,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.33,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.566,
+          "soil_sand_pct_0_5cm": 5.63,
+          "soil_clay_pct_0_5cm": 2.39,
+          "rock_type": "GRANITE GNEISS (83)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FIR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.38,
+              17.48
+            ],
+            [
+              78.38,
+              17.515
+            ],
+            [
+              78.345,
+              17.515
+            ],
+            [
+              78.345,
+              17.48
+            ],
+            [
+              78.38,
+              17.48
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0702",
+        "name": "Area near 17.498\u00b0N, 78.362\u00b0E",
+        "centroid": [
+          78.3625,
+          17.4975
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3635,
+          "slope": 0.8370723009109498,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.44,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.615,
+          "soil_sand_pct_0_5cm": 5.94,
+          "soil_clay_pct_0_5cm": 2.32,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.41499999999999,
+              17.48
+            ],
+            [
+              78.41499999999999,
+              17.515
+            ],
+            [
+              78.38,
+              17.515
+            ],
+            [
+              78.38,
+              17.48
+            ],
+            [
+              78.41499999999999,
+              17.48
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0703",
+        "name": "Area near 17.498\u00b0N, 78.397\u00b0E",
+        "centroid": [
+          78.3975,
+          17.4975
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.36133333333333334,
+          "slope": 0.8380301078160604,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.43,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.734,
+          "soil_sand_pct_0_5cm": 5.89,
+          "soil_clay_pct_0_5cm": 2.53,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.44999999999999,
+              17.48
+            ],
+            [
+              78.44999999999999,
+              17.515
+            ],
+            [
+              78.41499999999999,
+              17.515
+            ],
+            [
+              78.41499999999999,
+              17.48
+            ],
+            [
+              78.44999999999999,
+              17.48
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0704",
+        "name": "Area near 17.498\u00b0N, 78.432\u00b0E",
+        "centroid": [
+          78.4325,
+          17.4975
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3562083333333333,
+          "slope": 0.8384425163269043,
+          "landcover": 0.0,
+          "geology": 0.25
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.42,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.625,
+          "soil_sand_pct_0_5cm": 5.53,
+          "soil_clay_pct_0_5cm": 2.79,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "POOR",
+          "aquifer_material": "FR + FIR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.48499999999999,
+              17.48
+            ],
+            [
+              78.48499999999999,
+              17.515
+            ],
+            [
+              78.44999999999999,
+              17.515
+            ],
+            [
+              78.44999999999999,
+              17.48
+            ],
+            [
+              78.48499999999999,
+              17.48
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0705",
+        "name": "Area near 17.498\u00b0N, 78.467\u00b0E",
+        "centroid": [
+          78.4675,
+          17.4975
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35429166666666667,
+          "slope": 0.8471843163172403,
+          "landcover": 0.0,
+          "geology": 0.75
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.29,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.573,
+          "soil_sand_pct_0_5cm": 5.36,
+          "soil_clay_pct_0_5cm": 2.84,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "GOOD",
+          "aquifer_material": "LS + WR + FR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.51999999999998,
+              17.48
+            ],
+            [
+              78.51999999999998,
+              17.515
+            ],
+            [
+              78.48499999999999,
+              17.515
+            ],
+            [
+              78.48499999999999,
+              17.48
+            ],
+            [
+              78.51999999999998,
+              17.48
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0706",
+        "name": "Area near 17.498\u00b0N, 78.502\u00b0E",
+        "centroid": [
+          78.5025,
+          17.4975
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35708333333333336,
+          "slope": 0.8486833731333414,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.27,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.638,
+          "soil_sand_pct_0_5cm": 5.6,
+          "soil_clay_pct_0_5cm": 2.75,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.55499999999998,
+              17.48
+            ],
+            [
+              78.55499999999998,
+              17.515
+            ],
+            [
+              78.51999999999998,
+              17.515
+            ],
+            [
+              78.51999999999998,
+              17.48
+            ],
+            [
+              78.55499999999998,
+              17.48
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0707",
+        "name": "Area near 17.498\u00b0N, 78.537\u00b0E",
+        "centroid": [
+          78.5375,
+          17.4975
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3556666666666667,
+          "slope": 0.8399829705556234,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.4,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.56,
+          "soil_sand_pct_0_5cm": 5.49,
+          "soil_clay_pct_0_5cm": 2.81,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.58999999999997,
+              17.48
+            ],
+            [
+              78.58999999999997,
+              17.515
+            ],
+            [
+              78.55499999999998,
+              17.515
+            ],
+            [
+              78.55499999999998,
+              17.48
+            ],
+            [
+              78.58999999999997,
+              17.48
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0708",
+        "name": "Area near 17.498\u00b0N, 78.572\u00b0E",
+        "centroid": [
+          78.5725,
+          17.4975
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35666666666666663,
+          "slope": 0.8476964950561523,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.28,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.675,
+          "soil_sand_pct_0_5cm": 5.65,
+          "soil_clay_pct_0_5cm": 2.85,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.62499999999997,
+              17.48
+            ],
+            [
+              78.62499999999997,
+              17.515
+            ],
+            [
+              78.58999999999997,
+              17.515
+            ],
+            [
+              78.58999999999997,
+              17.48
+            ],
+            [
+              78.62499999999997,
+              17.48
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0709",
+        "name": "Area near 17.498\u00b0N, 78.607\u00b0E",
+        "centroid": [
+          78.6075,
+          17.4975
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35033333333333333,
+          "slope": 0.8520636638005574,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.22,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.524,
+          "soil_sand_pct_0_5cm": 5.09,
+          "soil_clay_pct_0_5cm": 3.05,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.65,
+              17.48
+            ],
+            [
+              78.65,
+              17.515
+            ],
+            [
+              78.62499999999997,
+              17.515
+            ],
+            [
+              78.62499999999997,
+              17.48
+            ],
+            [
+              78.65,
+              17.48
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0710",
+        "name": "Area near 17.498\u00b0N, 78.637\u00b0E",
+        "centroid": [
+          78.6375,
+          17.4975
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3481666666666667,
+          "slope": 0.860163688659668,
+          "landcover": 0.6,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.1,
+          "landcover_worldcover_2021_class": 40,
+          "landcover_label": "Cropland",
+          "builtup_fraction_in_cell": 0.115,
+          "soil_sand_pct_0_5cm": 4.89,
+          "soil_clay_pct_0_5cm": 3.11,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.345,
+              17.515
+            ],
+            [
+              78.345,
+              17.55
+            ],
+            [
+              78.31,
+              17.55
+            ],
+            [
+              78.31,
+              17.515
+            ],
+            [
+              78.345,
+              17.515
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0801",
+        "name": "Area near 17.532\u00b0N, 78.328\u00b0E",
+        "centroid": [
+          78.3275,
+          17.5325
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3571666666666667,
+          "slope": 0.8255036513010661,
+          "landcover": 0.65,
+          "geology": 0.25
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.62,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.284,
+          "soil_sand_pct_0_5cm": 5.3,
+          "soil_clay_pct_0_5cm": 2.44,
+          "rock_type": "GRANITE GNEISS (83)",
+          "recharge_conditions": "POOR",
+          "aquifer_material": "FIR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.38,
+              17.515
+            ],
+            [
+              78.38,
+              17.55
+            ],
+            [
+              78.345,
+              17.55
+            ],
+            [
+              78.345,
+              17.515
+            ],
+            [
+              78.38,
+              17.515
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0802",
+        "name": "Area near 17.532\u00b0N, 78.362\u00b0E",
+        "centroid": [
+          78.3625,
+          17.5325
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3645833333333333,
+          "slope": 0.8122427781422933,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.82,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.525,
+          "soil_sand_pct_0_5cm": 5.98,
+          "soil_clay_pct_0_5cm": 2.23,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.41499999999999,
+              17.515
+            ],
+            [
+              78.41499999999999,
+              17.55
+            ],
+            [
+              78.38,
+              17.55
+            ],
+            [
+              78.38,
+              17.515
+            ],
+            [
+              78.41499999999999,
+              17.515
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0803",
+        "name": "Area near 17.532\u00b0N, 78.397\u00b0E",
+        "centroid": [
+          78.3975,
+          17.5325
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.37225,
+          "slope": 0.8108413696289063,
+          "landcover": 0.0,
+          "geology": 0.25
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.84,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.387,
+          "soil_sand_pct_0_5cm": 6.66,
+          "soil_clay_pct_0_5cm": 1.99,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "POOR",
+          "aquifer_material": "FIR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.44999999999999,
+              17.515
+            ],
+            [
+              78.44999999999999,
+              17.55
+            ],
+            [
+              78.41499999999999,
+              17.55
+            ],
+            [
+              78.41499999999999,
+              17.515
+            ],
+            [
+              78.44999999999999,
+              17.515
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0804",
+        "name": "Area near 17.532\u00b0N, 78.432\u00b0E",
+        "centroid": [
+          78.4325,
+          17.5325
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.36583333333333334,
+          "slope": 0.8366733233133952,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [
+          "Majority built-up (screening heuristic)"
+        ],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.45,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.616,
+          "soil_sand_pct_0_5cm": 6.23,
+          "soil_clay_pct_0_5cm": 2.33,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.48499999999999,
+              17.515
+            ],
+            [
+              78.48499999999999,
+              17.55
+            ],
+            [
+              78.44999999999999,
+              17.55
+            ],
+            [
+              78.44999999999999,
+              17.515
+            ],
+            [
+              78.48499999999999,
+              17.515
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0805",
+        "name": "Area near 17.532\u00b0N, 78.467\u00b0E",
+        "centroid": [
+          78.4675,
+          17.5325
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3636666666666667,
+          "slope": 0.8529294252395629,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.21,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.427,
+          "soil_sand_pct_0_5cm": 6.13,
+          "soil_clay_pct_0_5cm": 2.49,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FIR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.51999999999998,
+              17.515
+            ],
+            [
+              78.51999999999998,
+              17.55
+            ],
+            [
+              78.48499999999999,
+              17.55
+            ],
+            [
+              78.48499999999999,
+              17.515
+            ],
+            [
+              78.51999999999998,
+              17.515
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0806",
+        "name": "Area near 17.532\u00b0N, 78.502\u00b0E",
+        "centroid": [
+          78.5025,
+          17.5325
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3615833333333333,
+          "slope": 0.8442159970601399,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.34,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.441,
+          "soil_sand_pct_0_5cm": 5.91,
+          "soil_clay_pct_0_5cm": 2.52,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.55499999999998,
+              17.515
+            ],
+            [
+              78.55499999999998,
+              17.55
+            ],
+            [
+              78.51999999999998,
+              17.55
+            ],
+            [
+              78.51999999999998,
+              17.515
+            ],
+            [
+              78.55499999999998,
+              17.515
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0807",
+        "name": "Area near 17.532\u00b0N, 78.537\u00b0E",
+        "centroid": [
+          78.5375,
+          17.5325
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35841666666666666,
+          "slope": 0.8363282521565756,
+          "landcover": 0.5,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.46,
+          "landcover_worldcover_2021_class": 10,
+          "landcover_label": "Tree cover",
+          "builtup_fraction_in_cell": 0.205,
+          "soil_sand_pct_0_5cm": 5.7,
+          "soil_clay_pct_0_5cm": 2.69,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.58999999999997,
+              17.515
+            ],
+            [
+              78.58999999999997,
+              17.55
+            ],
+            [
+              78.55499999999998,
+              17.55
+            ],
+            [
+              78.55499999999998,
+              17.515
+            ],
+            [
+              78.58999999999997,
+              17.515
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0808",
+        "name": "Area near 17.532\u00b0N, 78.572\u00b0E",
+        "centroid": [
+          78.5725,
+          17.5325
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35483333333333333,
+          "slope": 0.819360097249349,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.71,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.211,
+          "soil_sand_pct_0_5cm": 5.45,
+          "soil_clay_pct_0_5cm": 2.87,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.62499999999997,
+              17.515
+            ],
+            [
+              78.62499999999997,
+              17.55
+            ],
+            [
+              78.58999999999997,
+              17.55
+            ],
+            [
+              78.58999999999997,
+              17.515
+            ],
+            [
+              78.62499999999997,
+              17.515
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0809",
+        "name": "Area near 17.532\u00b0N, 78.607\u00b0E",
+        "centroid": [
+          78.6075,
+          17.5325
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35350000000000004,
+          "slope": 0.8241526285807291,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.64,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.053,
+          "soil_sand_pct_0_5cm": 5.36,
+          "soil_clay_pct_0_5cm": 2.94,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.65,
+              17.515
+            ],
+            [
+              78.65,
+              17.55
+            ],
+            [
+              78.62499999999997,
+              17.55
+            ],
+            [
+              78.62499999999997,
+              17.515
+            ],
+            [
+              78.65,
+              17.515
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0810",
+        "name": "Area near 17.532\u00b0N, 78.637\u00b0E",
+        "centroid": [
+          78.6375,
+          17.5325
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3515,
+          "slope": 0.8493774890899658,
+          "landcover": 0.6,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.26,
+          "landcover_worldcover_2021_class": 40,
+          "landcover_label": "Cropland",
+          "builtup_fraction_in_cell": 0.092,
+          "soil_sand_pct_0_5cm": 5.23,
+          "soil_clay_pct_0_5cm": 3.05,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.345,
+              17.55
+            ],
+            [
+              78.345,
+              17.57
+            ],
+            [
+              78.31,
+              17.57
+            ],
+            [
+              78.31,
+              17.55
+            ],
+            [
+              78.345,
+              17.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0901",
+        "name": "Near Dayana",
+        "centroid": [
+          78.3275,
+          17.56
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35612499999999997,
+          "slope": 0.8271338303883871,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.59,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.178,
+          "soil_sand_pct_0_5cm": 5.25,
+          "soil_clay_pct_0_5cm": 2.52,
+          "rock_type": "GRANITE GNEISS (83)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FIR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions.",
+        "place_name_source": "OpenStreetMap / Photon reverse lookup (approximate)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.38,
+              17.55
+            ],
+            [
+              78.38,
+              17.57
+            ],
+            [
+              78.345,
+              17.57
+            ],
+            [
+              78.345,
+              17.55
+            ],
+            [
+              78.38,
+              17.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0902",
+        "name": "Area near 17.560\u00b0N, 78.362\u00b0E",
+        "centroid": [
+          78.3625,
+          17.56
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.36225,
+          "slope": 0.8073167959849039,
+          "landcover": 0.0,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.89,
+          "landcover_worldcover_2021_class": 50,
+          "landcover_label": "Built-up",
+          "builtup_fraction_in_cell": 0.375,
+          "soil_sand_pct_0_5cm": 5.75,
+          "soil_clay_pct_0_5cm": 2.28,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FIR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.41499999999999,
+              17.55
+            ],
+            [
+              78.41499999999999,
+              17.57
+            ],
+            [
+              78.38,
+              17.57
+            ],
+            [
+              78.38,
+              17.55
+            ],
+            [
+              78.41499999999999,
+              17.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0903",
+        "name": "Near JnNuRM - Indiramma Colony",
+        "centroid": [
+          78.3975,
+          17.56
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.36745833333333333,
+          "slope": 0.8337863604227702,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.49,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.183,
+          "soil_sand_pct_0_5cm": 6.26,
+          "soil_clay_pct_0_5cm": 2.17,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions.",
+        "place_name_source": "OpenStreetMap / Photon reverse lookup (approximate)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.44999999999999,
+              17.55
+            ],
+            [
+              78.44999999999999,
+              17.57
+            ],
+            [
+              78.41499999999999,
+              17.57
+            ],
+            [
+              78.41499999999999,
+              17.55
+            ],
+            [
+              78.44999999999999,
+              17.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0904",
+        "name": "Near Gandimaisamma",
+        "centroid": [
+          78.4325,
+          17.56
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.36950000000000005,
+          "slope": 0.8385725100835164,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.42,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.193,
+          "soil_sand_pct_0_5cm": 6.46,
+          "soil_clay_pct_0_5cm": 2.12,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FIR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions.",
+        "place_name_source": "OpenStreetMap / Photon reverse lookup (approximate)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.48499999999999,
+              17.55
+            ],
+            [
+              78.48499999999999,
+              17.57
+            ],
+            [
+              78.44999999999999,
+              17.57
+            ],
+            [
+              78.44999999999999,
+              17.55
+            ],
+            [
+              78.48499999999999,
+              17.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0905",
+        "name": "Near Doolapally",
+        "centroid": [
+          78.4675,
+          17.56
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.36325,
+          "slope": 0.8505340973536173,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.24,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.203,
+          "soil_sand_pct_0_5cm": 6.03,
+          "soil_clay_pct_0_5cm": 2.44,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions.",
+        "place_name_source": "OpenStreetMap / Photon reverse lookup (approximate)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.51999999999998,
+              17.55
+            ],
+            [
+              78.51999999999998,
+              17.57
+            ],
+            [
+              78.48499999999999,
+              17.57
+            ],
+            [
+              78.48499999999999,
+              17.55
+            ],
+            [
+              78.51999999999998,
+              17.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0906",
+        "name": "Near Shamirpet",
+        "centroid": [
+          78.5025,
+          17.56
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.36016666666666663,
+          "slope": 0.8578818639119467,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.13,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.214,
+          "soil_sand_pct_0_5cm": 5.81,
+          "soil_clay_pct_0_5cm": 2.59,
+          "rock_type": "GRANITES (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FIR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions.",
+        "place_name_source": "OpenStreetMap / Photon reverse lookup (approximate)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.55499999999998,
+              17.55
+            ],
+            [
+              78.55499999999998,
+              17.57
+            ],
+            [
+              78.51999999999998,
+              17.57
+            ],
+            [
+              78.51999999999998,
+              17.55
+            ],
+            [
+              78.55499999999998,
+              17.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0907",
+        "name": "Near Thumukunta",
+        "centroid": [
+          78.5375,
+          17.56
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35816666666666663,
+          "slope": 0.8542210340499878,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.19,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.158,
+          "soil_sand_pct_0_5cm": 5.68,
+          "soil_clay_pct_0_5cm": 2.7,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions.",
+        "place_name_source": "OpenStreetMap / Photon reverse lookup (approximate)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.58999999999997,
+              17.55
+            ],
+            [
+              78.58999999999997,
+              17.57
+            ],
+            [
+              78.55499999999998,
+              17.57
+            ],
+            [
+              78.55499999999998,
+              17.55
+            ],
+            [
+              78.58999999999997,
+              17.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0908",
+        "name": "Near Antaipalle",
+        "centroid": [
+          78.5725,
+          17.56
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35175,
+          "slope": 0.8631270329157511,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.05,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.057,
+          "soil_sand_pct_0_5cm": 5.25,
+          "soil_clay_pct_0_5cm": 3.04,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions.",
+        "place_name_source": "OpenStreetMap / Photon reverse lookup (approximate)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.62499999999997,
+              17.55
+            ],
+            [
+              78.62499999999997,
+              17.57
+            ],
+            [
+              78.58999999999997,
+              17.57
+            ],
+            [
+              78.58999999999997,
+              17.55
+            ],
+            [
+              78.62499999999997,
+              17.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0909",
+        "name": "Area near 17.560\u00b0N, 78.607\u00b0E",
+        "centroid": [
+          78.6075,
+          17.56
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.3496666666666667,
+          "slope": 0.831996480623881,
+          "landcover": 0.5,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.52,
+          "landcover_worldcover_2021_class": 10,
+          "landcover_label": "Tree cover",
+          "builtup_fraction_in_cell": 0.038,
+          "soil_sand_pct_0_5cm": 4.99,
+          "soil_clay_pct_0_5cm": 3.03,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FIR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.65,
+              17.55
+            ],
+            [
+              78.65,
+              17.57
+            ],
+            [
+              78.62499999999997,
+              17.57
+            ],
+            [
+              78.62499999999997,
+              17.55
+            ],
+            [
+              78.65,
+              17.55
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "HYD-0910",
+        "name": "Area near 17.560\u00b0N, 78.637\u00b0E",
+        "centroid": [
+          78.6375,
+          17.56
+        ],
+        "factors": {
+          "rainfall": 0.9308888888888889,
+          "soil": 0.35125,
+          "slope": 0.8086997667948405,
+          "landcover": 0.65,
+          "geology": 0.5
+        },
+        "road_access": null,
+        "constraints": [],
+        "observed": {
+          "annual_rainfall_mean_mm": 1137.8,
+          "rainfall_years": [
+            2023,
+            2024,
+            2025
+          ],
+          "rainfall_source": "Open-Meteo ERA5 reanalysis (~25 km), 2023\u20132025",
+          "slope_degrees": 2.87,
+          "landcover_worldcover_2021_class": 30,
+          "landcover_label": "Grassland",
+          "builtup_fraction_in_cell": 0.089,
+          "soil_sand_pct_0_5cm": 5.11,
+          "soil_clay_pct_0_5cm": 2.96,
+          "rock_type": "GRANITE (PENINSULAR GNEISSIC COMPLEX) (812)",
+          "recharge_conditions": "MODERATE",
+          "aquifer_material": "FR + WR",
+          "geology_source": "TGRAC groundwater potential (location overlay)"
+        },
+        "available_sources": [
+          "rainfall",
+          "soil",
+          "slope",
+          "landcover",
+          "geology"
+        ],
+        "missing_sources": [],
+        "data_confidence": "Initial estimate from 3 available environmental layers. Missing factors must be collected before final site decisions."
+      }
+    }
+  ]
+}
