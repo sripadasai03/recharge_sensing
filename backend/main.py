@@ -24,7 +24,7 @@ def data_file():
 app=FastAPI(title='RechargeSense API',version='0.5.0',
   description='Hyderabad groundwater planning and monitoring data.')
 app.include_router(observations_router)
-app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','http://127.0.0.1:5173'],
+app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','https://rechargesense-renewcrew.onrender.com'],
   allow_methods=['*'],allow_headers=['*'])
 
 class Scenario(BaseModel):
