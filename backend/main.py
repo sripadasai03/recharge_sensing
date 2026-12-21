@@ -7,6 +7,8 @@ from fastapi import FastAPI,HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel,Field
+from fastapi.responses import Response
+from .pdf_report import build_pdf_report
 from .scoring import FACTORS,DEFAULT_WEIGHTS,analyze
 from .observations import router as observations_router
 
@@ -43,10 +45,17 @@ class Scenario(BaseModel):
     weights:Optional[Dict[str,float]]=None
 
 
+class PdfRequest(Scenario):
+    selected_id:Optional[str]=None
+    place_name:Optional[str]=Field(default=None,max_length=160)
+    place_lat:Optional[float]=Field(default=None,ge=-90,le=90)
+    place_lon:Optional[float]=Field(default=None,ge=-180,le=180)
+
 def run(payload:Scenario):
     if payload.weights is not None:
         if any(k not in FACTORS for k in payload.weights):raise HTTPException(400,'Unknown factor')
         if any(v<0 or v>100 for v in payload.weights.values()):raise HTTPException(400,'Weights out of bounds')
+        if sum({**DEFAULT_WEIGHTS,**payload.weights}.values())<=0:raise HTTPException(400,'At least one scoring weight must be positive')
     data=json.loads(data_file().read_text(encoding='utf-8'))
     return analyze(data,payload.rainfall_change,payload.urbanization_change,payload.weights)
 
@@ -109,3 +118,12 @@ def report_csv(payload:Scenario):
         p['classification'],'; '.join(p['constraints']),*[p['normalized_factors'][k] for k in FACTORS],p['confidence_note']])
     return StreamingResponse(io.BytesIO(out.getvalue().encode('utf-8-sig')),media_type='text/csv',
         headers={'Content-Disposition':'attachment; filename="rechargesense_screening_report.csv"'})
+
+@app.post('/api/report.pdf')
+def report_pdf(payload:PdfRequest):
+    result=run(payload)
+    baseline=run(Scenario())
+    if payload.selected_id and not any(f['properties']['id']==payload.selected_id for f in result['features']):
+        raise HTTPException(400,'Unknown scoring cell')
+    pdf=build_pdf_report(result,baseline,payload.selected_id,payload.place_name,payload.place_lat,payload.place_lon)
+    return Response(pdf,media_type='application/pdf',headers={'Content-Disposition':'attachment; filename="ReChargeSense_results.pdf"'})

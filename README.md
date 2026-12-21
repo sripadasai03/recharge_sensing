@@ -225,3 +225,7 @@ missing score or inaccurate location. Push updated code through GitHub.
 **Important:** Environmental suitability scores remain provisional screening
 indices. This update corrects map selection and reporting, not ground-truth
 validation of the geospatial datasets or groundwater measurements.
+
+## December 2026 usability update
+
+See **`FEATURE_UPGRADE_GUIDE.md`** for full instructions on the improved place search, satellite/streets map switch, Reset map, hover information, expandable legend, For Future baseline/scenario comparison and PDF report downloads. Both the existing React frontend and FastAPI backend need to be redeployed from the same GitHub commit. Preliminary suitability scores remain subject to scientific validation.

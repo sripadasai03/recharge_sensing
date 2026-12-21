@@ -1,5 +1,5 @@
 import React, {useEffect, useMemo, useState} from 'react'
-import {Droplets, MapPin, Map as MapIcon, Download, RotateCcw, ArrowRight, CloudRain, Layers, Mountain, Sprout, Waves, Search} from 'lucide-react'
+import {Droplets, MapPin, Map as MapIcon, Download, RotateCcw, ArrowRight, CloudRain, Layers, Mountain, Sprout, Waves, Search, FileText, TrendingUp, TrendingDown, Minus} from 'lucide-react'
 import MapPanel from './components/MapPanel.jsx'
 import FactorBars from './components/FactorBars.jsx'
 import PlaceSearch from './components/PlaceSearch.jsx'
@@ -25,6 +25,9 @@ const sources=[
 export default function App(){
  const [tab,setTab]=useState('home')
  const [data,setData]=useState(null)
+ const [baselineData,setBaselineData]=useState(null)
+ const [compareId,setCompareId]=useState('')
+ const [resetVersion,setResetVersion]=useState(0)
  const [error,setError]=useState('')
  const [selectedId,setSelectedId]=useState('')
  const [searchPoint,setSearchPoint]=useState(null)
@@ -35,7 +38,7 @@ export default function App(){
  const [urban,setUrban]=useState(0)
  const [weights,setWeights]=useState({...BASE})
  const [changeMode,setChangeMode]=useState('baseline')
- const [downloading,setDownloading]=useState(false)
+ const [downloading,setDownloading]=useState('')
  const payload=useMemo(()=>({
   rainfall_change:['rainfall','combined'].includes(changeMode)?rain:0,
   urbanization_change:['urban','combined'].includes(changeMode)?urban:0,
@@ -49,6 +52,13 @@ export default function App(){
    .catch(e=>{if(e.name!=='AbortError')setError('Could not load scoring information. Check the API connection and deployed score map.')})
   return ()=>c.abort()
  },[payload])
+ useEffect(()=>{
+  const controller=new AbortController()
+  fetch(`${API}/api/analyze`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:controller.signal})
+   .then(r=>{if(!r.ok)throw new Error('Baseline unavailable');return r.json()})
+   .then(setBaselineData).catch(()=>{})
+  return ()=>controller.abort()
+ },[])
  const hasMap=!!data?.features?.length
  const pointInPilot=!!searchPoint && searchPoint.lat>=17.27 && searchPoint.lat<=17.57 && searchPoint.lon>=78.31 && searchPoint.lon<=78.65
  const sites=data?.features?.map(f=>f.properties)||[]
@@ -65,14 +75,30 @@ export default function App(){
   setSearchPoint({lat,lon,name:place.name||'Selected place'})
   setJump(x=>x+1);setTab('water')
  }
- async function download(){
-  setDownloading(true)
+ async function download(format='csv'){
+  setDownloading(format);setError('')
   try{
-   const r=await fetch(`${API}/api/report.csv`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-   if(!r.ok)throw Error('Could not download the results')
-   const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download='RechargeSense_Hyderabad.csv';a.click();URL.revokeObjectURL(url)
-  }catch(e){setError(e.message)}finally{setDownloading(false)}
+   const isPdf=format==='pdf'
+   const body=isPdf?{
+    ...payload,selected_id:selectedId||null,
+    place_name:searchPoint?.name||selected?.name||null,
+    place_lat:searchPoint?.lat??null,place_lon:searchPoint?.lon??null
+   }:payload
+   const r=await fetch(`${API}/api/report.${format}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+   if(!r.ok)throw Error(`Could not create the ${format.toUpperCase()} report`)
+   const url=URL.createObjectURL(await r.blob());const a=document.createElement('a')
+   a.href=url;a.download=format==='pdf'?'ReChargeSense_results.pdf':'ReChargeSense_Hyderabad.csv'
+   document.body.appendChild(a);a.click();a.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),800)
+  }catch(e){setError(e.message)}finally{setDownloading('')}
  }
+ function clearSearchSelection(){setSelectedId('');setSearchPoint(null);setFocusWellId(null)}
+ function resetMap(){clearSearchSelection();setResetVersion(v=>v+1)}
+ const comparisonId=compareId||selectedId||baselineData?.summary?.top_candidates?.[0]?.id||''
+ const before=baselineData?.features?.find(f=>f.properties.id===comparisonId)?.properties
+ const after=data?.features?.find(f=>f.properties.id===comparisonId)?.properties
+ const difference=(before?.suitability_score!=null&&after?.suitability_score!=null)
+     ?(after.suitability_score-before.suitability_score)*100:null
  const reset=()=>{setRain(0);setUrban(0);setWeights({...BASE});setChangeMode('baseline')}
  return <div className="site">
   <header className="header"><button className="logo logo-button" onClick={()=>setTab('home')}><span className="logo-mark"><Droplets size={21}/></span><div><b>ReChargeSense</b><small>Groundwater recharge planning</small></div></button></header>
@@ -87,15 +113,19 @@ export default function App(){
    <div className="home-credit"><span>– By</span><strong>Team RenewCrew</strong></div>
   </main>}
   {tab==='water'&&<main className="content">
-   <div className="intro"><div><h1>Water scoring</h1><p>Search for a place or click the map to see its water-related information.</p></div>{hasMap&&<button className="report-btn" onClick={download} disabled={downloading}><Download size={16}/> Download results</button>}</div>
+   <div className="intro"><div><h1>Water scoring</h1><p>Search for a place or click the map to see its water-related information.</p></div>{hasMap&&<div className="export-actions">
+     <button className="report-btn" onClick={()=>download('csv')} disabled={!!downloading}><Download size={16}/> {downloading==='csv'?'Preparing…':'Download CSV'}</button>
+     <button className="report-btn primary-export" onClick={()=>download('pdf')} disabled={!!downloading}><FileText size={16}/> {downloading==='pdf'?'Preparing…':'Download PDF'}</button>
+    </div>}</div>
    {error&&<p className="error-msg">{error}</p>}
-   <PlaceSearch onLocate={choosePlace}/>
+   <PlaceSearch onLocate={choosePlace} onStartSearch={clearSearchSelection}/>
    <div className="main-grid"><section className="panel"><div className="panel-head"><div><h2><MapIcon size={18}/> Map</h2><p>Choose an area to view its score.</p></div></div>
-    <MapPanel data={data} selectedId={selectedId} onSelect={chooseSite} layer={layer} setLayer={setLayer} jumpTo={jump} searchPoint={searchPoint} onMapClick={(lat,lon)=>choosePlace({lat,lon,name:`${lat.toFixed(4)}, ${lon.toFixed(4)}`})}/>
+    <MapPanel data={data} selectedId={selectedId} onSelect={chooseSite} layer={layer} setLayer={setLayer} jumpTo={jump} searchPoint={searchPoint} onReset={resetMap} resetVersion={resetVersion} onMapClick={(lat,lon)=>choosePlace({lat,lon,name:`${lat.toFixed(4)}, ${lon.toFixed(4)}`})}/>
     {!hasMap&&<div className="no-map"><strong>Area scores are not ready yet</strong><p>The Python server needs <code>data/real_sites.geojson</code> with processed Hyderabad scoring cells. You can still search monitoring records.</p></div>}
    </section>
    <section className="panel results"><div className="panel-head"><div><h2><MapPin size={18}/> Place details</h2><p>{searchPoint?.name||selected?.name||'Choose a place on the map'}</p></div></div>
     {selected? <><div className="score-row"><div className="score-number">{scoreText(selected.suitability_score)}</div><div><b>{selected.classification} suitability</b><span>{selected.rank?`Position ${selected.rank} in the study area`:'Not ranked'}</span></div></div>
+      <div className="cell-note">This is the score of the surrounding map cell, not a measurement at the exact searched point.</div>
       <h3>How is the score calculated?</h3><FactorBars site={selected}/>
       <div className="result-points"><p><b>Good points:</b> {selected.top_drivers.join(', ')||'—'}</p><p><b>Needs checking:</b> {selected.limiting_factors.join(', ')||'Nothing flagged from available factors'}</p>{selected.constraints?.length>0&&<p><b>Area limits:</b> {selected.constraints.join(', ')}</p>}</div>
       <div className="small-info"><b>Score uses:</b> {(selected.available_factors||[]).map(k=>factorNames[k]).join(', ')||'none'}. {(selected.missing_factors||[]).length>0?` To improve the result: add ${selected.missing_factors.map(k=>factorNames[k]).join(', ')}.`: ''} This score uses the maps we have, not all five factors. It cannot confirm a recharge site.</div>
@@ -104,14 +134,48 @@ export default function App(){
    <ObservedPanel point={observedPoint} focusWellId={focusWellId}/>
    <section className="panel table-panel"><h2>Areas with the highest scores</h2><p className="muted">These are nearby map areas. Tap Show to view the location and its score.</p>{candidates.length?<div className="table-scroll"><table><thead><tr><th>Area</th><th>Score</th><th>Level</th><th></th></tr></thead><tbody>{(data?.summary?.top_candidates||[]).map(p=><tr key={p.id}><td>{p.name || `Area near ${p.centroid?.[1]?.toFixed(3)}°N, ${p.centroid?.[0]?.toFixed(3)}°E`}</td><td>{scoreText(p.suitability_score)}</td><td>{p.classification}</td><td><button className="link-btn" onClick={()=>chooseSite(p.id)}>Show</button></td></tr>)}</tbody></table></div>:<p className="muted">The list will appear after the Hyderabad land-cover and elevation maps have been processed.</p>}</section>
   </main>}
-  {tab==='future'&&<main className="content"><div className="intro"><div><h1>For future</h1><p>See how the area scores might change with different conditions.</p></div></div>
-   <div className="future-layout"><section className="panel scenario-panel"><h2>What would you like to change?</h2><p className="muted">Try different values and then check the Water scoring page for the updated results.</p>
+  {tab==='future'&&<main className="content"><div className="intro"><div><h1>For future</h1><p>See how the area scores might change with different conditions.</p></div></div>{error&&<p className="error-msg">{error}</p>}
+   <div className="future-layout"><section className="panel scenario-panel"><h2>What would you like to change?</h2><p className="muted">Change the assumptions and compare the original and updated scores alongside each other.</p>
     <label>Choose a change<select value={changeMode} onChange={e=>setChangeMode(e.target.value)}><option value="baseline">No changes</option><option value="rainfall">More or less rain</option><option value="urban">More buildings</option><option value="weights">Change score importance</option><option value="combined">Change everything</option></select></label>
     {['rainfall','combined'].includes(changeMode)&&<label>Rainfall change: <b>{rain>0?'+':''}{rain}%</b><input type="range" min="-40" max="40" step="5" value={rain} onChange={e=>setRain(Number(e.target.value))}/></label>}
     {['urban','combined'].includes(changeMode)&&<label>More built-up land: <b>+{urban}%</b><input type="range" min="0" max="50" step="5" value={urban} onChange={e=>setUrban(Number(e.target.value))}/></label>}
     {['weights','combined'].includes(changeMode)&&<div className="weight-grid">{Object.entries(weights).map(([k,v])=><label key={k}>{factorNames[k]}: <b>{Math.round(v*100)}%</b><input type="range" min="0" max="50" step="5" value={Math.round(v*100)} onChange={e=>setWeights(w=>({...w,[k]:+e.target.value/100}))}/></label>)}</div>}
     <div className="future-actions"><button className="plain-btn" onClick={reset}><RotateCcw size={15}/> Reset</button><button className="hero-button" onClick={()=>setTab('water')}>View results <ArrowRight size={16}/></button></div>
-   </section><section className="panel future-explain"><h2>How does this help?</h2><p>Rainfall and buildings can change over time. Use this page to see how different conditions may change the scores and which areas appear more suitable.</p><div className="future-example"><b>Example</b><p>Try 20% less rainfall, then open Water scoring and see if the scores change.</p></div><p className="small-info">These controls let us test possible changes. They don't predict future groundwater levels.</p></section></div>
+   </section><section className="panel future-explain scenario-compare">
+    <div className="scenario-compare-head"><div><h2>Before vs After</h2><p className="muted">Compare the same scoring cell under both assumptions.</p></div><button className="mini-export" onClick={()=>download('pdf')} disabled={!!downloading}><FileText size={15}/> PDF</button></div>
+    <label className="compare-location-label">Compare an area
+      <select value={comparisonId} onChange={e=>setCompareId(e.target.value)}>
+       {(baselineData?.features||[]).map(f=><option key={f.properties.id} value={f.properties.id}>{f.properties.name||f.properties.id}</option>)}
+      </select>
+    </label>
+    {before&&after? <>
+      <div className="scenario-score-pair">
+       <div className="scenario-score-card"><span>Original score</span><strong>{scoreText(before.suitability_score)}</strong><small>{before.classification}</small></div>
+       <div className="scenario-score-arrow">→</div>
+       <div className="scenario-score-card after"><span>New scenario</span><strong>{scoreText(after.suitability_score)}</strong><small>{after.classification}</small></div>
+      </div>
+      <div className={`scenario-delta ${difference>0.01?'positive':difference<-.01?'negative':''}`}>
+       {difference==null?<Minus size={18}/>:difference>0.01?<TrendingUp size={18}/>:difference<-.01?<TrendingDown size={18}/>:<Minus size={18}/>}
+       {difference==null?'No comparable score':`${difference>0?'+':''}${difference.toFixed(2)} points`}
+       <span>from the baseline</span>
+      </div>
+      <h3>Factor contribution changes</h3>
+      <div className="factor-comparison">
+       {Object.keys(factorNames).map(k=>{
+        const old=before.contributions?.[k],now=after.contributions?.[k]
+        const d=old!=null&&now!=null?(now-old)*100:null
+        return <div className="factor-comparison-row" key={k}>
+         <span>{factorNames[k]}</span>
+         <span>{old==null?'—':(old*100).toFixed(1)} → {now==null?'—':(now*100).toFixed(1)} pts</span>
+         <b className={d>0.01?'positive':d<-.01?'negative':''}>{d==null?'—':`${d>0?'+':''}${d.toFixed(1)}`}</b>
+        </div>
+       })}
+      </div>
+      <p className="scenario-explain-note">The difference comes from the adjusted rainfall, built-up assumption, or factor weights. An excluded cell remains subject to its mapped restrictions even if its numerical index changes.</p>
+    </>:<p className="muted">Loading baseline and scenario results…</p>}
+    <div className="future-example"><b>How to use</b><p>Choose an area, select a change and move a slider. The original and recalculated scores update together. Select “View results” to explore the modified map.</p></div>
+    <p className="small-info">These are what-if sensitivity calculations, not predictions of future groundwater levels.</p>
+   </section></div>
   </main>}
  </div>
 }

@@ -4,7 +4,7 @@ Real monitoring observations are NEVER used as recharge suitability scores.
 Location search is offline, uses the imported well inventory rather than a web geocoder.
 """
 from __future__ import annotations
-import math,re,sqlite3, threading, time, requests
+import math,re,sqlite3, threading, time, requests, json
 from pathlib import Path
 from fastapi import APIRouter, HTTPException, Query
 
@@ -39,10 +39,14 @@ KNOWN_HYDERABAD_PLACES={
     'golconda': mapped_locality('Golconda',245640504,17.3873,78.4057),
     'miyapur': mapped_locality('Miyapur',4711167390,17.49816,78.35676),
     'jubilee hills': mapped_locality('Jubilee Hills',2926946740,17.43084,78.41029),
+    'khairatabad': {'id':'locality-khairatabad','kind':'approximate-locality',
+        'well_id':None,'name':'Khairatabad','label':'Khairatabad, Hyderabad (approximate locality centre)',
+        'lat':17.4289,'lon':78.4594},
 }
 LOCAL_ALIASES={'sheikpet':'shaikpet','sheikhpet':'shaikpet','shaik pet':'shaikpet',
                'gachi bowli':'gachibowli','gol konda':'golconda',
-               'golkonda':'golconda','jubileehills':'jubilee hills'}
+               'golkonda':'golconda','jubileehills':'jubilee hills',
+               'khairat bad':'khairatabad','khairtabad':'khairatabad'}
 
 def photon_search(term,limit=4):
     # A limited, on-submit lookup against the public Photon demonstration geocoder.
@@ -73,6 +77,78 @@ def photon_search(term,limit=4):
         return out
     except (requests.RequestException,ValueError):return []
 
+# Public OSM geocoding is a best-effort fallback; never autocomplete remotely.
+# Nominatim limits use to one request per second and requires a named User-Agent.
+NOMINATIM_CACHE={}
+NOMINATIM_LOCK=threading.Lock()
+NOMINATIM_LAST=[0.]
+
+def nominatim_search(term,limit=4):
+    key=term.strip().casefold()
+    with NOMINATIM_LOCK:
+        cached=NOMINATIM_CACHE.get(key)
+        if cached and time.monotonic()-cached[0]<3600:
+            return cached[1]
+        if time.monotonic()-NOMINATIM_LAST[0]<1.1:
+            return []
+        NOMINATIM_LAST[0]=time.monotonic()
+    try:
+        resp=requests.get('https://nominatim.openstreetmap.org/search',params={
+            'q':f'{term}, Hyderabad, Telangana, India',
+            'format':'jsonv2','addressdetails':1,'limit':min(limit,5),
+            'viewbox':'78.31,17.57,78.65,17.27','bounded':1},
+            headers={'User-Agent':'ReChargeSense-RenewCrew-academic-project/1.0 (https://github.com/sripadasai03/recharge_sensing)',
+                     'Accept-Language':'en'},timeout=6)
+        resp.raise_for_status()
+        out=[]
+        for i,item in enumerate(resp.json()):
+            lat=float(item['lat']);lon=float(item['lon'])
+            if not inside_pilot(lat,lon):continue
+            address=item.get('address',{})
+            short=(address.get('suburb') or address.get('neighbourhood') or
+                   address.get('village') or address.get('town') or item.get('name') or term)
+            display=item.get('display_name') or f'{short}, Hyderabad'
+            out.append({'id':f'osm-{item.get("osm_type", "place")}-{item.get("osm_id",i)}',
+                'kind':'online-osm-place','well_id':None,'name':str(short),
+                'label':str(display)[:175], 'lat':lat,'lon':lon})
+        with NOMINATIM_LOCK:NOMINATIM_CACHE[key]=(time.monotonic(),out)
+        return out
+    except (requests.RequestException,ValueError,KeyError,TypeError):return []
+
+def grid_label_search(term,limit=4):
+    """Every processed cell is searchable by ID and named grid reference offline."""
+    file=ROOT/'data'/'real_sites.geojson'
+    if not file.exists():return []
+    try:
+        cells=json.loads(file.read_text(encoding='utf-8')).get('features',[])
+    except (OSError,ValueError):return []
+    phrase=term.casefold().strip()
+    matches=[]
+    for feature in cells:
+        prop=feature.get('properties',{})
+        name=str(prop.get('name') or '')
+        cell_id=str(prop.get('id') or '')
+        # Avoid flooding an ordinary place search with every generic "Area near" label.
+        if not (phrase in cell_id.casefold() or (len(phrase)>3 and phrase in name.casefold() and not phrase.startswith('area'))):continue
+        centre=prop.get('centroid')
+        if not centre or len(centre)<2:continue
+        matches.append({'id':f'grid-{cell_id}','kind':'grid-cell','well_id':None,
+           'name':name or cell_id,'label':f'{name or cell_id} (grid {cell_id})',
+           'lat':float(centre[1]),'lon':float(centre[0])})
+        if len(matches)>=limit:break
+    return matches
+
+# Offline suggestions are instant and do not make external geocoder requests.
+@router.get('/places/suggestions')
+def place_suggestions(q:str=Query(min_length=1,max_length=100),limit:int=Query(4,ge=1,le=6)):
+    term=' '.join(q.casefold().strip().split())
+    items=[]
+    for name,place in KNOWN_HYDERABAD_PLACES.items():
+        if name.startswith(term) or term in name:
+            items.append(place)
+    if len(items)<limit:items+=grid_label_search(q,limit-len(items))
+    return {'results':items[:limit], 'source':'offline localities and grid-cell references'}
+
 def connection():
     if not DB.exists():raise HTTPException(status_code=503,detail='Observed CSV database not yet imported.')
     db=sqlite3.connect(DB)
@@ -95,6 +171,11 @@ def search_places(q:str=Query(min_length=2,max_length=100),limit:int=Query(4,ge=
         lat,lon=map(float,coords.groups())
         if not -90<=lat<=90 or not -180<=lon<=180:raise HTTPException(400,'Invalid coordinates')
         return {'scope':'Coordinate search only (not geocoding)','results':[{'id':'coordinates','kind':'coordinates','name':f'{lat:.5f}, {lon:.5f}','lat':lat,'lon':lon,'well_id':None}], 'note':'Suitability only exists within processed pilot grid coverage.'}
+    # Always support direct scoring-cell lookup, even without online geocoding.
+    grid_hits=grid_label_search(term,limit)
+    if grid_hits and (term.casefold().startswith('hyd-') or term.casefold().startswith('near ') or term.casefold().startswith('area ')):
+        return {'scope':'Hyderabad scored grid','results':grid_hits,
+                'note':'Scores are assigned to whole grid cells, not to individual buildings.'}
     db=connection()
     try:
         pattern='%'+term.replace('\\','\\\\').replace('%','\\%').replace('_','\\_')+'%'
@@ -123,6 +204,13 @@ def search_places(q:str=Query(min_length=2,max_length=100),limit:int=Query(4,ge=
         normalized=LOCAL_ALIASES.get(normalized,normalized)
         stable=[KNOWN_HYDERABAD_PLACES[normalized]] if normalized in KNOWN_HYDERABAD_PLACES else []
         extra=photon_search(term,limit=4) if online and len(term)>=3 and not stable else []
+        # A photon result outside the actual scoring coverage cannot give a grid
+        # score. Try a bounded second geocoder before declaring 'No match'.
+        if online and not stable and not any(inside_pilot(p['lat'],p['lon']) for p in extra):
+            extra=nominatim_search(term,limit=limit)
+        elif online and not stable and not any((p.get('name') or '').casefold()==normalized for p in extra):
+            extra=nominatim_search(term,limit=limit)+extra
+        extra=[p for p in extra if inside_pilot(p['lat'],p['lon'])]
         # Prefer known, independently mapped localities; then live OSM
         # geocoding, then in-coverage monitoring wells.
         extra.sort(key=lambda item:(not inside_pilot(item['lat'],item['lon']),
@@ -147,7 +235,7 @@ def search_places(q:str=Query(min_length=2,max_length=100),limit:int=Query(4,ge=
             if len(results)>=limit:break
         return {'scope':'Hyderabad pilot: OpenStreetMap place names and nearby monitoring-well inventory',
                 'results':results,
-                'note':'Online place search never substitutes an unverified monitoring well location. Other localities depend on Photon geocoding; suitability is available only inside the mapped Hyderabad pilot.'}
+                'note':'Public OSM geocoding is best-effort. Use latitude, longitude or click inside a scoring cell when a place name cannot be resolved. Monitoring-well coordinates are not substitutes for locality points.'}
     finally:db.close()
 
 @router.get('/groundwater/nearby')

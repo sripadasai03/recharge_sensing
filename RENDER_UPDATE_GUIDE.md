@@ -2,11 +2,11 @@
 
 You do **not** need to delete either Render service.
 
-## What was repaired
+## What was repaired (previous update)
 
 - Fixed the reported Shaikpet mismatch: a well in the uploaded CSV was labelled `Shaikpet` but positioned at `17.5919, 79.2738`, far from Shaikpet in Hyderabad. The app now uses the mapped OpenStreetMap locality point (`17.4058, 78.40065`) for that search.
 - Added carefully sourced offline map-location lookups for a few other Hyderabad neighbourhoods: Gachibowli, Golconda, Miyapur, and Jubilee Hills.
-- Public place search no longer silently substitutes monitoring-well coordinates when online geocoding fails. Other neighbourhood names continue to rely on Photon/OpenStreetMap search.
+- Public place search no longer silently substitutes monitoring-well coordinates when online geocoding fails. Other neighbourhood names can use Photon and bounded Nominatim/OpenStreetMap search, with offline grid/coordinate search when needed.
 - Updated the missing-score message to distinguish a location **outside** the scored pilot map from a missing deployed scoring file.
 - Changed the nearest-well list to exclude stations labelled as distant Telangana districts when the user is searching inside the Hyderabad pilot; some uploaded well locations are mismatched.
 - Flagged zero-depth well observations for source verification instead of presenting them as assured depth readings.
@@ -30,3 +30,6 @@ You do **not** need to delete either Render service.
 - The groundwater source CSV contains many suspect geographic coordinates and some zero-level readings. This fix prevents some misleading location selections, **but does not repair or independently verify the raw monitoring measurements**. Do not interpret proximity to a purported monitoring well as confirmed accuracy.
 - The preliminary score is a coarse screening index for a cell, not a precise street-level site assessment or an engineering recommendation.
 - The updated backend was tested locally with FastAPI endpoint checks. A full frontend Vite build could not be completed in this environment because npm packages could not be downloaded, so verify the Render frontend build logs after pushing.
+
+
+**New features:** For the latest place-search, map controls, satellite view, scenario comparison and PDF exports, follow `FEATURE_UPGRADE_GUIDE.md`.
