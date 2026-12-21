@@ -91,28 +91,47 @@ def groundwater_assistant(payload:AssistantRequest):
       "Clearly distinguish preliminary suitability index from measured recharge or groundwater prediction. Recommend qualified hydrogeologist/engineer field checks before construction. "
       "If data is missing, say so. " +
       ("IMPORTANT: Write the entire answer only in natural Telugu script. Translate every heading, label, factor name and sentence. Do not leave English sentences or English field labels; keep standard units, numbers and unavoidable scientific abbreviations only." if is_te else "Answer entirely in English."))
-    key=os.environ.get('OPENAI_API_KEY','').strip()
+    gemini_key=os.environ.get('GEMINI_API_KEY','').strip()
+    openai_key=os.environ.get('OPENAI_API_KEY','').strip()
     ai_error=None
-    if key:
+    if gemini_key:
         try:
-            response=requests.post('https://api.openai.com/v1/chat/completions',headers={'Authorization':f'Bearer {key}','Content-Type':'application/json'},
-              json={'model':os.environ.get('OPENAI_MODEL','gpt-4o-mini'),'messages':[{'role':'system','content':system},{'role':'user','content':f"Response language: {'Telugu only' if is_te else 'English only'}\nSelected area context: {json.dumps(context,ensure_ascii=False)}\nQuestion: {payload.question}"}],'temperature':0.2},timeout=35)
-            if response.status_code >= 400:
+            model=os.environ.get('GEMINI_MODEL','gemini-3.8-flash')
+            response=requests.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+              headers={'x-goog-api-key':gemini_key,'Content-Type':'application/json'},
+              json={'systemInstruction':{'parts':[{'text':system}]},'contents':[{'role':'user','parts':[{'text':f"Selected area context: {json.dumps(context,ensure_ascii=False)}\nQuestion: {payload.question}"}]}],
+                    'generationConfig':{'temperature':0.2,'maxOutputTokens':700}},timeout=35)
+            if response.status_code>=400:
+                ai_error=f'Gemini API returned HTTP {response.status_code}'
+                response.raise_for_status()
+            parts=response.json().get('candidates',[{}])[0].get('content',{}).get('parts',[])
+            answer='\n'.join(part.get('text','') for part in parts if part.get('text')).strip()
+            if answer:return {'answer':answer,'mode':'ai','provider':'gemini','ai_configured':True}
+            ai_error='Gemini returned an empty answer'
+        except requests.RequestException as exc:
+            if ai_error is None:ai_error=f'Gemini request failed: {type(exc).__name__}'
+            print(f'[assistant] {ai_error}')
+        except (KeyError,ValueError,TypeError,IndexError) as exc:
+            ai_error=f'Unexpected Gemini response: {type(exc).__name__}'
+            print(f'[assistant] {ai_error}')
+    elif openai_key:
+        try:
+            response=requests.post('https://api.openai.com/v1/chat/completions',headers={'Authorization':f'Bearer {openai_key}','Content-Type':'application/json'},
+              json={'model':os.environ.get('OPENAI_MODEL','gpt-4o-mini'),'messages':[{'role':'system','content':system},{'role':'user','content':f"Selected area context: {json.dumps(context,ensure_ascii=False)}\nQuestion: {payload.question}"}],'temperature':0.2,'max_completion_tokens':700},timeout=35)
+            if response.status_code>=400:
                 ai_error=f'OpenAI API returned HTTP {response.status_code}'
                 response.raise_for_status()
             answer=response.json()['choices'][0]['message']['content'].strip()
-            if answer:
-                return {'answer':answer,'mode':'ai','ai_configured':True}
+            if answer:return {'answer':answer,'mode':'ai','provider':'openai','ai_configured':True}
             ai_error='OpenAI returned an empty answer'
         except requests.RequestException as exc:
-            if ai_error is None:
-                ai_error=f'OpenAI request failed: {type(exc).__name__}'
+            if ai_error is None:ai_error=f'OpenAI request failed: {type(exc).__name__}'
             print(f'[assistant] {ai_error}')
         except (KeyError,ValueError,TypeError) as exc:
             ai_error=f'Unexpected OpenAI response: {type(exc).__name__}'
             print(f'[assistant] {ai_error}')
     else:
-        ai_error='OPENAI_API_KEY is not set on this backend service'
+        ai_error='Neither GEMINI_API_KEY nor OPENAI_API_KEY is configured on this backend service'
     name=context.get('name') or ('ఎంచుకున్న ప్రాంతం' if is_te else 'the selected area')
     score=context.get('score')
     factors=context.get('factors') or {}
@@ -127,13 +146,13 @@ def groundwater_assistant(payload:AssistantRequest):
         classification=class_te.get(classification,classification)
         answer+=f"ప్రాథమిక అనుకూలత సూచిక: {round(float(score)*100)}/100 ({classification}). ఇది రీచార్జ్ శాతం కాదు; భూగర్భజల మట్టం అంచనా కూడా కాదు.\n"
         answer+=f'అందుబాటులో ఉన్న అంశాలు: {available}. అందుబాటులో లేని అంశాలు: {missing_names}. నిర్మాణాన్ని ఎంచుకునే ముందు కాలుష్య ప్రమాదాలు, నీరు నేలలోకి ఇంకే సామర్థ్యం, వర్షాకాలంలో గరిష్ఠ భూగర్భజల మట్టం, భూగర్భ నిర్మాణం మరియు స్థల పరిమితులను స్థానిక నిపుణులతో పరిశీలించండి.'
-        status=('Render బ్యాక్‌ఎండ్‌లో OPENAI_API_KEY లేదు. సరైన బ్యాక్‌ఎండ్ సేవలో కీని జోడించి మళ్లీ డిప్లాయ్ చేయండి.' if not key else f'OpenAI సేవ స్పందించలేదు ({ai_error}). API కీ, API బిల్లింగ్ మరియు మోడల్ పేరును తనిఖీ చేయండి.')
+        status=('Render బ్యాక్‌ఎండ్‌లో GEMINI_API_KEY లేదా OPENAI_API_KEY లేదు. బ్యాక్‌ఎండ్ సేవలో ఒక API కీని జోడించండి.' if not (gemini_key or openai_key) else f'AI సేవ స్పందించలేదు ({ai_error}). కీ, ఉచిత కోటా/బిల్లింగ్ మరియు మోడల్ పేరును తనిఖీ చేయండి.')
     else:
         answer=f"For {name}, I can explain only the data currently supplied to ReChargeSense.\n"
         if score is not None: answer+=f"Preliminary suitability index: {round(float(score)*100)}/100 ({context.get('classification','classification unavailable')}). This is not a recharge percentage or a forecast of groundwater levels.\n"
         answer+=f"Available factor fields: {', '.join(factors.keys()) or 'not supplied'}. Missing factors: {', '.join(missing) or 'none recorded'}. Before choosing a structure, verify contamination risks, infiltration, seasonal high water table, geology and site constraints with qualified local professionals."
-        status=('OPENAI_API_KEY is missing from the Render backend service. Add it to the backend service and redeploy.' if not key else f'OpenAI did not respond ({ai_error}). Check the API key, API billing and model name.')
-    return {'answer':answer,'mode':'guided_fallback','ai_configured':bool(key),'ai_error':ai_error,'status_message':status}
+        status=('No GEMINI_API_KEY or OPENAI_API_KEY is configured on the Render backend. Add one provider key and redeploy.' if not (gemini_key or openai_key) else f'AI provider did not respond ({ai_error}). Check the key, free-tier quota/billing and model name.')
+    return {'answer':answer,'mode':'guided_fallback','ai_configured':bool(gemini_key or openai_key),'ai_error':ai_error,'status_message':status}
 
 @app.post('/api/community/reports')
 def create_community_report(payload:CommunityReport):

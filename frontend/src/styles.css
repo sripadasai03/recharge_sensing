@@ -248,3 +248,11 @@
 @media(max-width:760px){.header{align-items:flex-start}.header-actions{gap:7px}.github-link{padding:7px 8px;font-size:10px}.header-language{gap:3px}.innovation-grid{grid-template-columns:1fr}.innovation-heading{flex-direction:column}.roof-results{grid-template-columns:1fr 1fr}.roof-results>div:last-child{grid-column:1/-1}.priority-row{grid-template-columns:22px minmax(0,1fr) auto}.priority-row small{grid-column:2/-1}.assistant-form{flex-direction:column}.assistant-form button{justify-content:center}.tabs{overflow-x:auto}.tabs button{white-space:nowrap}}
 .priority-map{height:320px;width:100%;border-radius:9px;overflow:hidden;border:1px solid #dce9e0;margin:12px 0 14px}
 .structure-result small{display:block;margin-top:7px;font-size:10px;line-height:1.5;color:#678276}
+
+/* AI assistant language and voice controls (site navigation remains English) */
+.assistant-language{display:flex;gap:4px;margin-left:auto;flex-shrink:0;background:#edf4ef;border:1px solid #dce9df;border-radius:8px;padding:3px}
+.assistant-language button,.voice-button,.speak-answer{border:1px solid #d5e3da;background:#fff;color:#315d4d;border-radius:7px;padding:7px 10px;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.assistant-language button.active{background:#267b60;color:#fff;border-color:#267b60}
+.assistant-form .voice-button{white-space:nowrap}
+.speak-answer{margin-top:7px;padding:5px 8px;font-size:10px}
+@media(max-width:760px){.innovation-card-title{flex-wrap:wrap}.assistant-language{margin-left:0}.assistant-form .voice-button{justify-content:center}}

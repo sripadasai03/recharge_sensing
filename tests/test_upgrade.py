@@ -60,6 +60,19 @@ class UpgradeTests(unittest.TestCase):
         self.assertEqual(r.json()['mode'],'guided_fallback')
         self.assertIn('not a recharge percentage',r.json()['answer'])
 
+    def test_gemini_provider_returns_ai_answer(self):
+        class FakeResponse:
+            status_code=200
+            def raise_for_status(self):pass
+            def json(self):return {'candidates':[{'content':{'parts':[{'text':'తెలుగులో పరీక్ష సమాధానం'}]}}]}
+        with patch.dict('os.environ',{'GEMINI_API_KEY':'test-key'},clear=True),patch('backend.main.requests.post',return_value=FakeResponse()) as post:
+            r=client.post('/api/assistant',json={'question':'వర్షపు నీటిని ఎలా నిల్వ చేయాలి?','language':'te'})
+        self.assertEqual(r.status_code,200)
+        self.assertEqual(r.json()['mode'],'ai')
+        self.assertEqual(r.json()['provider'],'gemini')
+        self.assertIn('తెలుగులో',r.json()['answer'])
+        self.assertIn('generativelanguage.googleapis.com',post.call_args.args[0])
+
     def test_validation_endpoint_is_available(self):
         r=client.get('/api/innovation/validation')
         self.assertEqual(r.status_code,200)

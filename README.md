@@ -118,9 +118,7 @@ ReChargeSense/
 │   └── Groundwater records and map data
 │
 ├── requirements.txt
-├── setup.bat
-├── data.bat
-├── start.bat
+├── run_local.bat
 └── README.md
 ```
 
@@ -136,29 +134,9 @@ ReChargeSense/
 
 Clone the repository or download it as a ZIP file and extract it.
 
-### Step 2: Install Dependencies
+### Step 2: Install, prepare data and start
 
-Run:
-
-`setup.bat`
-
-This installs the required Python and React packages.
-
-### Step 3: Prepare the Data
-
-Run:
-
-`data.bat`
-
-This downloads available environmental data and prepares the groundwater suitability map.
-
-The process requires internet access. Some sources may be temporarily unavailable.
-
-### Step 4: Start the Application
-
-Run:
-
-`start.bat`
+Run `run_local.bat`. Choose option 1 to install Python and website dependencies, option 2 to prepare or refresh map data, and option 3 to start the backend and website. The data preparation step requires internet access; some sources may be temporarily unavailable.
 
 Open the website in your browser:
 
@@ -234,8 +212,8 @@ See **`FEATURE_UPGRADE_GUIDE.md`** for full instructions on the improved place s
 
 The latest interface adds a fourth **Tools & Research** workspace:
 
-- **Groundwater assistant:** answers from the selected area's project context. To enable generative AI answers, set `OPENAI_API_KEY` as a secret environment variable on the Render backend. `OPENAI_MODEL` is optional (defaults to `gpt-4o-mini`). Without a key, the endpoint returns a clearly labelled guided, rule-based fallback; it does not pretend that an LLM is connected.
-- **English / Telugu selector:** translates the navigation and the new Tools & Research workspace. Existing map labels, source names, units and some legacy page copy remain in English in this release.
+- **Groundwater assistant:** answers from the selected area's project context. It supports Google Gemini (`GEMINI_API_KEY`, preferred when present) or OpenAI (`OPENAI_API_KEY`). Without either key or when the provider quota is exhausted, it returns a clearly labelled guided fallback.
+- **Assistant language:** English and Telugu can be selected inside the AI assistant only. The rest of the website navigation and pages remain in English. The assistant includes microphone input and read-aloud controls using browser Web Speech features where supported.
 - **Structure recommender:** preliminary rule-based screening using available slope/geology attributes. It always requires field checks; no pollution-safety layer is currently available.
 - **Rooftop calculator:** estimates annual runoff and design-storm runoff volume with `roof area × rainfall × runoff coefficient`. Tanker equivalence assumes 5,000 L. Storage footprint and cost are editable planning assumptions, not construction designs or quotations.
 - **Data reliability indicator:** a transparent 0–100 completeness/proximity indicator based on factor coverage, distance to the nearest imported monitoring well, and age of its latest record. It is not statistical confidence or prediction accuracy.
@@ -248,28 +226,22 @@ The latest interface adds a fourth **Tools & Research** workspace:
 
 | Endpoint | Method | Purpose |
 |---|---|---|
-| `/api/assistant` | POST | Context-aware assistant; uses OpenAI when `OPENAI_API_KEY` is configured, otherwise guided fallback |
+| `/api/assistant` | POST | Context-aware assistant; uses Gemini first when `GEMINI_API_KEY` is configured, otherwise OpenAI, then guided fallback |
 | `/api/community/reports` | POST | Save an unverified community observation and optional image |
 | `/api/innovation/validation` | GET | Return seasonal paired groundwater observation summaries |
 
 ### Render configuration for the assistant
 
-In the existing Python backend Web Service, open **Environment** and add `OPENAI_API_KEY` as a secret. Optionally add `OPENAI_MODEL`. Save and redeploy the backend. Never put the API key in React code, GitHub, README examples, or a frontend `VITE_` variable. The app remains usable in guided fallback mode if no key is configured.
+For a free-tier option, create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey), then add `GEMINI_API_KEY` as a secret environment variable on the existing **backend Web Service** in Render. The backend uses Gemini first when this key is present. `GEMINI_MODEL` is optional and defaults to `gemini-3.8-flash`. Free-tier model access and quotas vary by account and model; check Google AI Studio's Rate limits page. Free-tier data may be used by Google to improve its products, so do not send personal or sensitive information. If you prefer OpenAI, set `OPENAI_API_KEY` instead; API billing is separate from a ChatGPT subscription. Never put either key in frontend variables, source code, README examples, or GitHub.
+
+The AI assistant's English/Telugu selector is inside the assistant card only. The rest of the website remains English. Microphone input uses browser speech recognition (support varies by browser); spoken answers use the device/browser's available speech synthesis voice. Telugu speech quality and availability depend on installed browser/device voices.
 
 ### Important research limitations
 
 The structure suggestions, rooftop sizing proxy, priority ordering and reliability indicator are early-stage decision-support aids. Pollution proximity, detailed fracture lineaments and weathered-zone thickness are not present in the current dataset. Community submissions remain unverified. The seasonal validation explorer is not causal model validation. Construction decisions require site-specific hydrogeological, water-quality and engineering assessment.
 
-## AI Assistant and language settings
+## AI Assistant setup and voice support
 
-The assistant sends the selected area's available data and the question to the backend. To enable generated answers, set `OPENAI_API_KEY` on the **Render backend web service** (not the static frontend service), then redeploy that backend. You may set `OPENAI_MODEL` to a model available to your API account; the default is `gpt-4o-mini`.
+Set `GEMINI_API_KEY` on the Render backend for the Gemini free tier where available, or use `OPENAI_API_KEY` for OpenAI API access. Gemini is attempted first if both are set. To use a different Gemini model, set `GEMINI_MODEL`; the default is `gemini-3.8-flash`. Provider quotas can still cause HTTP 429 responses. Check the provider dashboard for the exact quota/billing cause; a ChatGPT subscription does not include OpenAI API credits.
 
-If the assistant still displays a guided answer, read the diagnostic message beneath it:
-- `OPENAI_API_KEY is missing`: the key is not present on the backend service handling `/api/assistant`.
-- HTTP 401: check that the API key is valid and active.
-- HTTP 429: check API billing, available credits and rate limits.
-- Other HTTP errors: check the backend Render logs and configured model.
-
-A ChatGPT subscription does not include API usage credits. API billing is managed separately. Never put the key in frontend variables, source code, or GitHub.
-
-The Telugu setting sends a Telugu-only instruction to the assistant and translates the assistant's guided fallback. Some existing dashboard and technical labels may remain in English; the current translation coverage is not yet complete across every page.
+The assistant alone offers English/Telugu selection. Its microphone uses browser speech recognition and its speaker control uses browser/device text-to-speech. Recognition is not supported in every browser and Telugu voices vary by device. The rest of the website stays in English.
