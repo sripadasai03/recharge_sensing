@@ -24,8 +24,8 @@ function CoverageView({statewide}){
 function ClickAnywhere({onMapClick}){useMapEvents({click(e){onMapClick?.(e.latlng.lat,e.latlng.lng)}});return null}
 function FlyTo({selected, searchPoint, jumpTo}){
  const map=useMap()
- useEffect(()=>{if(jumpTo && searchPoint){map.flyTo([searchPoint.lat,searchPoint.lon],13,{duration:.6})}
- else if(selected && jumpTo){const [lon,lat]=selected.centroid; map.flyTo([lat,lon],13,{duration:.55})}},[jumpTo,selected?.id,searchPoint?.lat,searchPoint?.lon])
+ useEffect(()=>{map.invalidateSize();if(jumpTo && searchPoint && Number.isFinite(searchPoint.lat) && Number.isFinite(searchPoint.lon)){map.flyTo([searchPoint.lat,searchPoint.lon],13,{duration:.6})}
+ else if(selected && jumpTo){const [lon,lat]=selected.centroid; map.flyTo([lat,lon],13,{duration:.55})}},[map,jumpTo,selected?.id,searchPoint?.lat,searchPoint?.lon])
  return null
 }
 export default function MapPanel({data,selectedId,onSelect,layer,setLayer,jumpTo,searchPoint,onMapClick}){

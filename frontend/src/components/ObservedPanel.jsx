@@ -43,13 +43,13 @@ export default function ObservedPanel({point,focusWellId,onSeeWell}){
     {err&&<p className="search-note">{err}</p>}
     {!point?<p className="muted small">No selected location.</p>:(!near?<p className="muted small">Loading nearby wells…</p>:wells.length===0?<p className="muted small">No monitoring wells found within 25 km. No reading will be guessed.</p>:<div className="wells-list">{wells.map(w=><button key={w.well_id} onClick={()=>{setChosen(w.well_id);onSeeWell?.(w)}} className={history?.well?.well_id===w.well_id?'well-selected':''}>
      <div className="between"><strong>{w.metadata_review_flag?'⚠️ ':''}{w.name}</strong><small>{fmt(w.distance_km,1)} km</small></div><small>{w.district} · Last {w.last_date}</small>
-     <div className="between"><span>Depth to water (last)</span><b>{fmt(w.latest_level_mbgl)} m bgl</b></div>
+     <div className="between"><span>Depth to water (last)</span><b>{w.zero_depth_needs_review?'0.00 m (check source)':`${fmt(w.latest_level_mbgl)} m bgl`}</b></div>
     </button>)}</div>)}
-    <p className="search-hint"><AlertTriangle size={12}/> The readings come from nearby monitoring wells, not from the exact place you clicked.</p>
+    <p className="search-hint"><AlertTriangle size={12}/> Well coordinates have not been independently verified. Some zero readings may be missing-value placeholders; check the original records.</p>
    </div>
    <div className="obs-card">
     <h4><Waves size={15}/> Water level history</h4>
-    {history?<><div className="between"><b>{history.well.name}</b><span>{history.well.district}</span></div><div className="well-stat"><strong>{fmt(history.well.latest_level_mbgl)} m</strong><span>below ground level on {history.well.last_date}</span></div>
+    {history?<><div className="between"><b>{history.well.name}</b><span>{history.well.district}</span></div><div className="well-stat"><strong>{history.well.latest_level_mbgl===0?'0.00 m (check source)':`${fmt(history.well.latest_level_mbgl)} m`}</strong><span>below ground level on {history.well.last_date}</span></div>
      <Trend readings={history.readings}/>
      <p className="obs-desc">Well ID {history.well.well_id} · {history.well.aquifer} · {history.well.records} dated observations</p>
     </>:<p className="muted small">Choose a monitoring well to view its recent measurements and historical trend.</p>}

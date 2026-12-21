@@ -46,10 +46,11 @@ export default function App(){
   fetch(`${API}/api/analyze`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:c.signal})
    .then(async r=>{if(!r.ok)throw Error('The map could not load');return r.json()})
    .then(res=>{setData(res);setError('');setSelectedId(old=>old||res.summary?.top_candidates?.[0]?.id||'')})
-   .catch(e=>{if(e.name!=='AbortError')setError('Could not connect to the Python server. Start start.bat.')})
+   .catch(e=>{if(e.name!=='AbortError')setError('Could not load scoring information. Check the API connection and deployed score map.')})
   return ()=>c.abort()
  },[payload])
  const hasMap=!!data?.features?.length
+ const pointInPilot=!!searchPoint && searchPoint.lat>=17.27 && searchPoint.lat<=17.57 && searchPoint.lon>=78.31 && searchPoint.lon<=78.65
  const sites=data?.features?.map(f=>f.properties)||[]
  const selected=sites.find(p=>p.id===selectedId)
  const candidates=sites.filter(p=>p.is_candidate)
@@ -57,6 +58,7 @@ export default function App(){
  function chooseSite(id){setSelectedId(id);setSearchPoint(null);setFocusWellId(null);setJump(x=>x+1);setTab('water')}
  function choosePlace(place){
   const lat=Number(place.lat),lon=Number(place.lon)
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return
   const matched=data?.features?.find(f=>contains(f,lon,lat))
   setSelectedId(matched?.properties?.id||'')
   setFocusWellId(place.well_id||null)
@@ -90,14 +92,14 @@ export default function App(){
    <PlaceSearch onLocate={choosePlace}/>
    <div className="main-grid"><section className="panel"><div className="panel-head"><div><h2><MapIcon size={18}/> Map</h2><p>Choose an area to view its score.</p></div></div>
     <MapPanel data={data} selectedId={selectedId} onSelect={chooseSite} layer={layer} setLayer={setLayer} jumpTo={jump} searchPoint={searchPoint} onMapClick={(lat,lon)=>choosePlace({lat,lon,name:`${lat.toFixed(4)}, ${lon.toFixed(4)}`})}/>
-    {!hasMap&&<div className="no-map"><strong>Area scores are not ready yet</strong><p>Run <code>data.bat</code> to add land-cover and slope maps. You can still search for nearby water wells.</p></div>}
+    {!hasMap&&<div className="no-map"><strong>Area scores are not ready yet</strong><p>The Python server needs <code>data/real_sites.geojson</code> with processed Hyderabad scoring cells. You can still search monitoring records.</p></div>}
    </section>
    <section className="panel results"><div className="panel-head"><div><h2><MapPin size={18}/> Place details</h2><p>{searchPoint?.name||selected?.name||'Choose a place on the map'}</p></div></div>
     {selected? <><div className="score-row"><div className="score-number">{scoreText(selected.suitability_score)}</div><div><b>{selected.classification} suitability</b><span>{selected.rank?`Position ${selected.rank} in the study area`:'Not ranked'}</span></div></div>
       <h3>How is the score calculated?</h3><FactorBars site={selected}/>
       <div className="result-points"><p><b>Good points:</b> {selected.top_drivers.join(', ')||'—'}</p><p><b>Needs checking:</b> {selected.limiting_factors.join(', ')||'Nothing flagged from available factors'}</p>{selected.constraints?.length>0&&<p><b>Area limits:</b> {selected.constraints.join(', ')}</p>}</div>
       <div className="small-info"><b>Score uses:</b> {(selected.available_factors||[]).map(k=>factorNames[k]).join(', ')||'none'}. {(selected.missing_factors||[]).length>0?` To improve the result: add ${selected.missing_factors.map(k=>factorNames[k]).join(', ')}.`: ''} This score uses the maps we have, not all five factors. It cannot confirm a recharge site.</div>
-     </>: <div className="empty-panel"><MapPin size={28}/><h3>{searchPoint?'No score for this place yet':'Select a place'}</h3><p>{searchPoint?'We need land-cover and slope maps to calculate a recharge score for this place.':'Search above or click anywhere on the map.'}</p><WellQuickInfo point={observedPoint}/></div>}
+     </>: <div className="empty-panel"><MapPin size={28}/><h3>{searchPoint?'No score for this place yet':'Select a place'}</h3><p>{searchPoint?(hasMap?(pointInPilot?'No scored cell covers these coordinates. Check the selected location.':'This location is outside the scored Hyderabad pilot area. Choose a Hyderabad locality inside the mapped coverage.'):'The server has not loaded the processed scoring map yet. Check the deployed data/real_sites.geojson file.'):'Search above or click anywhere on the map.'}</p><WellQuickInfo point={observedPoint}/></div>}
    </section></div>
    <ObservedPanel point={observedPoint} focusWellId={focusWellId}/>
    <section className="panel table-panel"><h2>Areas with the highest scores</h2><p className="muted">These are nearby map areas. Tap Show to view the location and its score.</p>{candidates.length?<div className="table-scroll"><table><thead><tr><th>Area</th><th>Score</th><th>Level</th><th></th></tr></thead><tbody>{(data?.summary?.top_candidates||[]).map(p=><tr key={p.id}><td>{p.name || `Area near ${p.centroid?.[1]?.toFixed(3)}°N, ${p.centroid?.[0]?.toFixed(3)}°E`}</td><td>{scoreText(p.suitability_score)}</td><td>{p.classification}</td><td><button className="link-btn" onClick={()=>chooseSite(p.id)}>Show</button></td></tr>)}</tbody></table></div>:<p className="muted">The list will appear after the Hyderabad land-cover and elevation maps have been processed.</p>}</section>

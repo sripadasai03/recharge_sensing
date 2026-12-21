@@ -25,9 +25,9 @@ export default function PlaceSearch({onLocate}){
   {notice&&<p className="search-note">{notice}</p>}
   {results.length>0&&<div className="search-results" role="listbox" aria-label="Search results">
    {results.map(item=><button key={item.id} type="button" onClick={()=>{onLocate(item);setResults([]);setQuery(item.name)}}>
-    <MapPin size={15}/><span>{item.label||item.name}<small>{item.kind==='coordinates'?'Entered coordinates':item.kind==='well-network-center'?'Approximate centre of available wells':item.kind==='online-osm-place'?'Map location':'Groundwater monitoring well'}</small></span><Navigation size={14}/>
+    <MapPin size={15}/><span>{item.label||item.name}<small>{item.kind==='coordinates'?'Entered coordinates':item.kind==='well-network-center'?'Approximate centre of available wells':['online-osm-place','verified-locality'].includes(item.kind)?'Mapped locality':'Monitoring well (coordinates unverified)'}</small></span><Navigation size={14}/>
    </button>)}
   </div>}
-  <p className="search-hint">Tip: You can also click directly on the map. Place search needs internet for general landmarks.</p>
+  <p className="search-hint">Search for a Hyderabad locality (such as Shaikpet), or click the map. Well coordinates are unverified and may be inaccurate.</p>
  </div>
 }

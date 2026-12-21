@@ -14,6 +14,35 @@ router=APIRouter(prefix='/api',tags=['Observed groundwater and rainfall'])
 PHOTON_CACHE={}
 PHOTON_LOCK=threading.Lock()
 PHOTON_LAST=[0.]
+# Pilot data covers this rectangle. A station from the imported CSV must not
+# masquerade as a mapped neighbourhood if its recorded coordinates fall outside.
+PILOT_BBOX=(78.31,17.27,78.65,17.57)  # xmin, ymin, xmax, ymax
+
+def inside_pilot(lat,lon):
+    xmin,ymin,xmax,ymax=PILOT_BBOX
+    return xmin<=lon<=xmax and ymin<=lat<=ymax
+
+# Audited OpenStreetMap place fallback for the reported Shaikpet error. This is
+# a *locality* point, NEVER a substituted monitoring-well coordinate. Keep the
+# list conservative rather than inventing locations for ambiguous names.
+# OSM node 2935018020 (place=suburb), 17.4058 N, 78.40065 E.
+def mapped_locality(name, node, lat, lon):
+    return {'id':f'osm-node-{node}', 'kind':'verified-locality',
+      'well_id':None,'name':name,'label':f'{name}, Hyderabad, Telangana (OpenStreetMap locality)',
+      'lat':lat,'lon':lon,'source':f'https://www.openstreetmap.org/node/{node}'}
+
+# Coordinates checked against OpenStreetMap locality nodes. These are
+# representative location points, not precise neighborhood boundaries.
+KNOWN_HYDERABAD_PLACES={
+    'shaikpet': mapped_locality('Shaikpet',2935018020,17.4058,78.40065),
+    'gachibowli': mapped_locality('Gachibowli',701232038,17.44362,78.35196),
+    'golconda': mapped_locality('Golconda',245640504,17.3873,78.4057),
+    'miyapur': mapped_locality('Miyapur',4711167390,17.49816,78.35676),
+    'jubilee hills': mapped_locality('Jubilee Hills',2926946740,17.43084,78.41029),
+}
+LOCAL_ALIASES={'sheikpet':'shaikpet','sheikhpet':'shaikpet','shaik pet':'shaikpet',
+               'gachi bowli':'gachibowli','gol konda':'golconda',
+               'golkonda':'golconda','jubileehills':'jubilee hills'}
 
 def photon_search(term,limit=4):
     # A limited, on-submit lookup against the public Photon demonstration geocoder.
@@ -59,7 +88,7 @@ def haversine(lat1,lon1,lat2,lon2):
 
 @router.get('/places/search')
 def search_places(q:str=Query(min_length=2,max_length=100),limit:int=Query(4,ge=1,le=6),online:bool=False):
-    """Search coordinates or names from Telangana's observed well inventory. Not generic geocoding."""
+    """Search mapped Hyderabad localities, or offline station inventory when online=False."""
     term=q.strip()
     coords=re.fullmatch(r'\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*',term)
     if coords:
@@ -77,29 +106,35 @@ def search_places(q:str=Query(min_length=2,max_length=100),limit:int=Query(4,ge=
           ORDER BY CASE WHEN lower(name)=lower(?) THEN 0 WHEN lower(name) LIKE lower(?) THEN 1 ELSE 2 END,
                    last_date DESC, name LIMIT ?''',(pattern,pattern,pattern,pattern,term,term+'%',max(12,limit*3))).fetchall()
         result=[]
-        districts={}
         for w in hits:
             wd=dict(w)
+            # The imported statewide well file contains serious coordinate
+            # inconsistencies (e.g. Shaikpet 17.5919, 79.2738). For a
+            # Hyderabad pilot *place* search, omit out-of-pilot stations.
+            # This does not alter or discard historical observations.
+            if not inside_pilot(wd['lat'],wd['lon']):
+                continue
             result.append({'id':f'well-{wd["well_id"]}','kind':'well', 'well_id':wd['well_id'],
              'name':wd['name'],'label':f'{wd["name"]} · {wd["district"]} (monitoring well)',
              'lat':wd['lat'],'lon':wd['lon'],'last_date':wd['last_date']})
             if len(result)>=limit:break
-        # District result means the centroid of monitoring well locations, NOT the actual district centroid.
-        # This is used only if no named monitoring locations were found.
-        if not result:
-            d=db.execute('''SELECT district,AVG(lat) AS lat,AVG(lon) AS lon,COUNT(*) AS n
-                FROM wells WHERE district LIKE ? ESCAPE '\\' COLLATE NOCASE
-                GROUP BY district ORDER BY n DESC LIMIT ?''',(pattern,limit)).fetchall()
-            for a in d:result.append({'id':f'district-{a["district"]}','kind':'well-network-center',
-              'well_id':None,'name':a['district'],'label':f'{a["district"]} district · monitoring-network center',
-              'lat':a['lat'],'lon':a['lon']})
-        extra=photon_search(term,limit=4) if online and len(term)>=3 else []
+        normalized=' '.join(term.casefold().split())
+        normalized=re.sub(r'(?:,?\s*(?:hyderabad|telangana|india))+$','',normalized).strip(' ,')
+        normalized=LOCAL_ALIASES.get(normalized,normalized)
+        stable=[KNOWN_HYDERABAD_PLACES[normalized]] if normalized in KNOWN_HYDERABAD_PLACES else []
+        extra=photon_search(term,limit=4) if online and len(term)>=3 and not stable else []
+        # Prefer known, independently mapped localities; then live OSM
+        # geocoding, then in-coverage monitoring wells.
+        extra.sort(key=lambda item:(not inside_pilot(item['lat'],item['lon']),
+                                    (item.get('name') or '').casefold()!=normalized))
         # Keep only a few distinct places. Photon may return multiple OSM objects
         # representing exactly the same suburb, and well inventory names can overlap.
         # Prioritize proper place matches over monitoring-station names.
         results=[]
         used_names=set()
-        for item in extra+result:
+        # The frontend's online search must not fall back to unreliable
+        # well coordinates when OSM geocoding is down or rate-limited.
+        for item in stable+extra+([] if online else result):
             name=(item.get('name') or '').strip().casefold()
             # Drop substring-only well matches, e.g. KALWAL for query ALWAL.
             if item.get('kind')=='well' and not (name==term.casefold() or name.startswith(term.casefold())):
@@ -110,8 +145,9 @@ def search_places(q:str=Query(min_length=2,max_length=100),limit:int=Query(4,ge=
             used_names.add(key)
             results.append(item)
             if len(results)>=limit:break
-        return {'scope':'Public Photon/OpenStreetMap place names (when available) + uploaded Telangana well station names and coordinates',
-                'results':results,'note':'Online geocoding is on-submit and may fail or be rate-limited; offline well search still works. Suitability is available only wherever real environmental rasters have been processed.'}
+        return {'scope':'Hyderabad pilot: OpenStreetMap place names and nearby monitoring-well inventory',
+                'results':results,
+                'note':'Online place search never substitutes an unverified monitoring well location. Other localities depend on Photon geocoding; suitability is available only inside the mapped Hyderabad pilot.'}
     finally:db.close()
 
 @router.get('/groundwater/nearby')
@@ -127,10 +163,18 @@ def nearby(lat:float=Query(ge=-90,le=90),lon:float=Query(ge=-180,le=180),
         ordered=[]
         for w in wells:
             w=dict(w); dist=haversine(lat,lon,w['lat'],w['lon'])
+            # For a Hyderabad-pilot query, stations labelled as distant
+            # Telangana districts may have incorrectly imported coordinates
+            # near Hyderabad. Do not present them as nearby Hyderabad wells.
+            if inside_pilot(lat,lon) and str(w.get('district') or '').upper() not in {'HYDERABAD','RANGAREDDY','MEDCHAL'}:
+                continue
             if dist<=radius_km:
                 w['distance_km']=round(dist,2)
                 w['coordinate_verified']=False
-                w['metadata_review_flag']=(15.8<lat<20 and 77<lon<82 and 17.337<=w['lat']<=17.402 and 78.425<=w['lon']<=78.533 and w['district'] not in ['HYDERABAD','RANGAREDDY','MEDCHAL'])
+                # Imported well coordinates have not been independently checked.
+                # Zero depth can be a placeholder; preserve it but flag review.
+                w['metadata_review_flag']=not inside_pilot(w['lat'],w['lon'])
+                w['zero_depth_needs_review']=(w.get('latest_level_mbgl') is not None and float(w['latest_level_mbgl'])==0.0)
                 ordered.append(w)
         ordered.sort(key=lambda w:w['distance_km'])
         return {'location':{'lat':lat,'lon':lon},'radius_km':radius_km,'wells':ordered[:limit],

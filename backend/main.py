@@ -52,7 +52,13 @@ def run(payload:Scenario):
 
 @app.get('/api/health')
 def health():
-    return {'status':'ok','data_mode':'HYDERABAD_SCREENING' if data_file()==REAL else 'MAP_DATA_PENDING',
+    file=data_file()
+    try:
+        fc=json.loads(file.read_text(encoding='utf-8'))
+        feature_count=len(fc.get('features',[]))
+    except (OSError,ValueError):
+        feature_count=0
+    return {'status':'ok','scored_area_count':feature_count,'data_mode':'HYDERABAD_SCREENING' if data_file()==REAL else 'MAP_DATA_PENDING',
             'observations_loaded':(ROOT/'data'/'observations.sqlite').exists(),
             'data_file':str(data_file().relative_to(ROOT))}
 

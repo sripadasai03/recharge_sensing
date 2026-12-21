@@ -192,3 +192,36 @@ The generated suitability scores are preliminary estimates based on available ge
 Developed for the **GNITS – NRSC Hackathon 2026**.
 
 G. Narayanamma Institute of Technology and Science (for Women), Hyderabad.
+
+
+## Public Render deployment and map checks
+
+Keep your two existing Render services. Do not delete and recreate them for a
+missing score or inaccurate location. Push updated code through GitHub.
+
+- **Python Web Service:** repository root blank; build: `pip install -r requirements.txt`;
+  start: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`.
+- **React Static Site:** root directory `frontend`; build: `npm install && npm run build`;
+  publish `dist`. Set `VITE_API_URL` to the actual Python Web Service HTTPS URL.
+  After changing Vite environment variables, redeploy the Static Site.
+- `data/real_sites.geojson` **must be committed to GitHub**. It contains the
+  precomputed Hyderabad suitability map (90 cells in this project). Raw `.tif`
+  downloads are excluded from Git by `.gitignore`, which is intentional.
+- Visit `[your-backend-url]/api/health` and verify `scored_area_count` is **90**
+  and `data_mode` is `HYDERABAD_SCREENING`. `/api/analyze` is a POST endpoint.
+- Search `Shaikpet`: the locality should now resolve to approximately
+  `17.4058, 78.40065`, not the uploaded well record `17.5919, 79.2738`.
+  A few additional Hyderabad neighborhoods have audited OpenStreetMap
+  representative points (Gachibowli, Golconda, Miyapur, Jubilee Hills).
+  Other place names use the online Photon service. If the online geocoder is
+  unavailable, the app no longer substitutes an unverified well position.
+- The supplied groundwater well CSV contains questionable coordinates and
+  zero readings. Historical observations are preserved, but map searches avoid
+  using out-of-coverage well coordinates as locality positions. The remaining
+  well coordinates and zero measurements require independent verification.
+- Location accuracy for other place names still depends on the external Photon
+  geocoding service. It can be slow or rate-limited.
+
+**Important:** Environmental suitability scores remain provisional screening
+indices. This update corrects map selection and reporting, not ground-truth
+validation of the geospatial datasets or groundwater measurements.

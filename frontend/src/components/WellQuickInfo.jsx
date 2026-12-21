@@ -15,8 +15,8 @@ export default function WellQuickInfo({point}){
  if(!wells.length)return <p className="quick-well-loading">There is no recorded well within 15 km of this point in the uploaded data.</p>
  const w=wells[0]
  return <div className="quick-well"><div className="quick-well-title">Nearest recorded water level</div>
-  <b>{w.latest_level_mbgl==null?'Not recorded':`${Number(w.latest_level_mbgl).toFixed(2)} m below ground`}</b>
+  <b>{w.latest_level_mbgl==null?'Not recorded':w.zero_depth_needs_review?'0.00 m (needs verification)':`${Number(w.latest_level_mbgl).toFixed(2)} m below ground`}</b>
   <p>{w.name} · {Number(w.distance_km).toFixed(1)} km away</p>
-  <small>Measured: {w.last_date||'date unavailable'}. This is a reading at the nearby monitoring well, not a recharge score for this place.</small>
+  <small>Measured: {w.last_date||'date unavailable'}. Well coordinates are unverified; any zero reading needs checking against source records. This is not a recharge score.</small>
  </div>
 }

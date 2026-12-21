@@ -49,3 +49,12 @@
 .factor-missing{border:1px dashed #d4ded9;background:#f8faf9;border-radius:8px;padding:10px}
 .factor-missing .factor-label strong{font-size:11px;color:#81978e}
 .factor-unavailable{font-size:11px;color:#84998f;margin:3px 0 0;line-height:1.3}
+
+/* Keep the map legend above the Leaflet scale/attribution controls on phones. */
+@media (max-width:720px) {
+ .map-legend {left:8px;right:8px;bottom:40px;max-width:none;padding:8px 10px;gap:5px 9px}
+ .map-legend span {font-size:10px}
+ .map-top-right {top:8px;right:8px}
+ .map-layer-box {padding:6px}
+ .map-layer-box select {width:132px}
+}
