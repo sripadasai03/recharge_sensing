@@ -178,3 +178,7 @@
 .scenario-disclaimer{background:#f8faf8;border-left:3px solid #9fbaa9;color:#617c70;font-size:11px;line-height:1.6;padding:11px 13px;border-radius:5px;margin:15px 0 0}
 @media(max-width:900px){.scenario-map-heading{flex-direction:column}.scenario-map-options{justify-content:flex-start}.planning-insights-grid{grid-template-columns:1fr}}
 @media(max-width:690px){.search-form{flex-wrap:wrap}.search-form input{flex-basis:100%}.search-form>button{min-height:40px;justify-content:center;flex:1}.scenario-maps-grid{grid-template-columns:1fr}.scenario-map{height:290px}.planning-metrics{grid-template-columns:1fr 1fr}.planning-metrics>div:last-child{grid-column:1 / -1}.scenario-map-panel{padding:13px}.scenario-gradient-legend i{width:90px}.scenario-map-options label{flex:1}.scenario-map-options select{width:100%}.scenario-state-label{white-space:nowrap}}
+
+/* View Results button scroll target within the For Future page */
+.future-comparison-anchor {scroll-margin-top:20px;outline:none}
+.future-comparison-anchor:focus-visible {outline:2px solid #248e77;outline-offset:5px;border-radius:12px}

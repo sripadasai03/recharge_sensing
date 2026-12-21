@@ -1,5 +1,5 @@
-import React, {useEffect, useMemo, useState} from 'react'
-import {Droplets, MapPin, Map as MapIcon, Download, RotateCcw, ArrowRight, CloudRain, Layers, Mountain, Sprout, Waves, Search, FileText, TrendingUp, TrendingDown, Minus} from 'lucide-react'
+import React, {useEffect, useMemo, useRef, useState} from 'react'
+import {Droplets, MapPin, Map as MapIcon, Download, RotateCcw, ArrowRight, ArrowDown, CloudRain, Layers, Mountain, Sprout, Waves, Search, FileText, TrendingUp, TrendingDown, Minus} from 'lucide-react'
 import MapPanel from './components/MapPanel.jsx'
 import FactorBars from './components/FactorBars.jsx'
 import PlaceSearch from './components/PlaceSearch.jsx'
@@ -26,6 +26,7 @@ const sources=[
 
 export default function App(){
  const [tab,setTab]=useState('home')
+ const comparisonMapsRef=useRef(null)
  const [data,setData]=useState(null)
  const [baselineData,setBaselineData]=useState(null)
  const [compareId,setCompareId]=useState('')
@@ -103,6 +104,13 @@ export default function App(){
  const difference=(before?.suitability_score!=null&&after?.suitability_score!=null)
      ?(after.suitability_score-before.suitability_score)*100:null
  const reset=()=>{setRain(0);setUrban(0);setWeights({...BASE});setChangeMode('baseline')}
+ function viewFutureResults(){
+  // The results are already on this page: jump to the synchronized before/after maps.
+  const section=comparisonMapsRef.current
+  if(!section)return
+  section.focus({preventScroll:true})
+  section.scrollIntoView({behavior:'smooth',block:'start'})
+ }
  function applyScenario(type){
   setWeights({...BASE})
   if(type==='dry'){setRain(-20);setUrban(0);setChangeMode('rainfall')}
@@ -154,7 +162,7 @@ export default function App(){
     {['rainfall','combined'].includes(changeMode)&&<label>Rainfall change: <b>{rain>0?'+':''}{rain}%</b><input type="range" min="-40" max="40" step="5" value={rain} onChange={e=>setRain(Number(e.target.value))}/></label>}
     {['urban','combined'].includes(changeMode)&&<label>More built-up land: <b>+{urban}%</b><input type="range" min="0" max="50" step="5" value={urban} onChange={e=>setUrban(Number(e.target.value))}/></label>}
     {['weights','combined'].includes(changeMode)&&<><p className="weight-help">These are relative priorities; the backend normalizes them to a total of 100%.</p><div className="weight-grid">{Object.entries(weights).map(([k,v])=><label key={k}>{factorNames[k]}: <b>{Math.round(v*100)}%</b><input type="range" min="0" max="50" step="5" value={Math.round(v*100)} onChange={e=>setWeights(w=>({...w,[k]:+e.target.value/100}))}/></label>)}</div></>}
-    <div className="future-actions"><button className="plain-btn" onClick={reset}><RotateCcw size={15}/> Reset</button><button className="hero-button" onClick={()=>setTab('water')}>View results <ArrowRight size={16}/></button></div>
+    <div className="future-actions"><button className="plain-btn" onClick={reset}><RotateCcw size={15}/> Reset</button><button type="button" className="hero-button" aria-controls="future-comparison-maps" onClick={viewFutureResults}>View results <ArrowDown size={16}/></button></div>
    </section><section className="panel future-explain scenario-compare">
     <div className="scenario-compare-head"><div><h2>Before vs After</h2><p className="muted">Compare the same scoring cell under both assumptions.</p></div><button className="mini-export" onClick={()=>download('pdf')} disabled={!!downloading}><FileText size={15}/> PDF</button></div>
     <label className="compare-location-label">Compare an area
@@ -190,7 +198,8 @@ export default function App(){
     <div className="future-example"><b>How to use</b><p>Select a grid area, try one or more changes, and move the sliders. The two maps and factor breakdown update using the same cell and assumptions.</p></div>
     <p className="small-info">These are what-if sensitivity calculations, not predictions of future groundwater levels.</p>
    </section></div>
-   {baselineData&&data?.features?.length>0&&<>
+   <section id="future-comparison-maps" className="future-comparison-anchor" aria-label="Before and after scenario maps" tabIndex={-1} ref={comparisonMapsRef}>
+    {baselineData&&data?.features?.length>0?<>
     <ScenarioCompareMaps baseline={baselineData} scenario={data} selectedId={comparisonId} onSelect={setCompareId}/>
     <section className="panel planning-panel" aria-label="Scenario planning insights">
      <div className="planning-heading"><div><h2>Scenario-based planning insights</h2><p className="muted">Interpret the selected cell and how the pilot map responds to your assumptions.</p></div><span className="scenario-state-label">{activeScenario?'Modified assumptions':'Baseline assumptions'}</span></div>
@@ -202,7 +211,8 @@ export default function App(){
      <div className="planning-insights-grid">{insights.insights.map((item,i)=><div className="planning-insight" key={i}><span className="insight-dot">{i+1}</span><p>{item}</p></div>)}</div>
      <p className="scenario-disclaimer">These comparisons describe a sensitivity test of a preliminary weighted index. Built-up change adjusts a rating; it does not model future buildings, recharge volume, or groundwater levels. Decisions about recharge structures require field investigation.</p>
     </section>
-   </>}
+   </>:<section className="panel scenario-map-panel" aria-live="polite"><h2>Before & after on the map</h2><p className="muted">Loading the comparison maps and their results…</p></section>}
+   </section>
   </main>}
  </div>
 }
