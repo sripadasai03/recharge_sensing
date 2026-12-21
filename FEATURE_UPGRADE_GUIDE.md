@@ -46,3 +46,7 @@ Team RenewCrew · Hyderabad pilot · 21 December 2026
 - The scoring model is a **preliminary weighted heuristic**, not a field-validated recharge prediction. Some groundwater-well coordinates and zero readings need further review.
 - The geospatial scoring output is preserved from the supplied project. **An earlier review flagged a potential SoilGrids unit-conversion issue** in the upstream map-processing script; this upgrade does not claim to have recalibrated or corrected those scientific ratings. Validate source raster units, correct the preprocessing formula as needed and regenerate scores before scientific publication.
 - Satellite imagery requires an internet connection and must retain Esri attribution. Photon/Nominatim are best-effort public services, not an enterprise geocoding SLA.
+
+## December 2026 follow-up: Advanced simulator and current location
+
+See `ADVANCED_SIMULATOR_UPDATE_GUIDE.md` for the synchronized before/after maps, planning insights, new current-location button and full deployment instructions.

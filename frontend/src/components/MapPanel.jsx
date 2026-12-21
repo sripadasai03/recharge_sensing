@@ -9,6 +9,7 @@ const STUDY_BOUNDS=[[17.27,78.31],[17.57,78.65]]
 function ramp(v){if(v==null)return '#9aa4ac';if(v>=.75)return '#16866c';if(v>=.55)return '#5cb4a0';if(v>=.35)return '#e6ac4b';return '#e5746b'}
 const safe=value=>String(value??'').replace(/[&<>"']/g, char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))
 const searchPin=L.divIcon({className:'point-pin',html:'<span class="searched-pin">📍</span>',iconSize:[30,36],iconAnchor:[15,32]})
+const devicePin=L.divIcon({className:'point-pin',html:'<span class="device-pin"><span></span></span>',iconSize:[28,28],iconAnchor:[14,14]})
 function ClickAnywhere({onMapClick}){useMapEvents({click(e){onMapClick?.(e.latlng.lat,e.latlng.lng)}});return null}
 function FlyTo({selected,searchPoint,jumpTo}){
  const map=useMap()
@@ -65,7 +66,7 @@ export default function MapPanel({data,selectedId,onSelect,layer,setLayer,jumpTo
    <ScaleControl position="bottomleft"/><ClickAnywhere onMapClick={onMapClick}/>
    <FlyTo selected={selected} jumpTo={jumpTo} searchPoint={searchPoint}/><ResetViewport resetVersion={resetVersion}/>
    {selected?.centroid&&<CircleMarker center={[selected.centroid[1],selected.centroid[0]]} radius={5} pathOptions={{color:'#173c57',fillColor:'#fff',fillOpacity:1,weight:2}}><Tooltip direction="top">Scoring cell reference: {selected.name}</Tooltip></CircleMarker>}
-   {searchPoint&&<Marker position={[searchPoint.lat,searchPoint.lon]} icon={searchPin}><Tooltip direction="top" permanent={false}>Searched place: {searchPoint.name}</Tooltip></Marker>}
+   {searchPoint&&<Marker position={[searchPoint.lat,searchPoint.lon]} icon={searchPoint.kind==='device-location'?devicePin:searchPin}><Tooltip direction="top" permanent={false}>{searchPoint.kind==='device-location'?'Your approximate location':'Searched place'}: {searchPoint.name}</Tooltip></Marker>}
   </MapContainer>
   <div className="map-controls" role="group" aria-label="Map options">
    <div className="map-control-box"><label htmlFor="base-map-type">BASE MAP</label><select id="base-map-type" value={basemap} onChange={e=>setBasemap(e.target.value)}><option value="streets">Street map</option><option value="satellite">Satellite imagery</option></select></div>
