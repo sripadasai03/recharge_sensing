@@ -259,3 +259,17 @@ In the existing Python backend Web Service, open **Environment** and add `OPENAI
 ### Important research limitations
 
 The structure suggestions, rooftop sizing proxy, priority ordering and reliability indicator are early-stage decision-support aids. Pollution proximity, detailed fracture lineaments and weathered-zone thickness are not present in the current dataset. Community submissions remain unverified. The seasonal validation explorer is not causal model validation. Construction decisions require site-specific hydrogeological, water-quality and engineering assessment.
+
+## AI Assistant and language settings
+
+The assistant sends the selected area's available data and the question to the backend. To enable generated answers, set `OPENAI_API_KEY` on the **Render backend web service** (not the static frontend service), then redeploy that backend. You may set `OPENAI_MODEL` to a model available to your API account; the default is `gpt-4o-mini`.
+
+If the assistant still displays a guided answer, read the diagnostic message beneath it:
+- `OPENAI_API_KEY is missing`: the key is not present on the backend service handling `/api/assistant`.
+- HTTP 401: check that the API key is valid and active.
+- HTTP 429: check API billing, available credits and rate limits.
+- Other HTTP errors: check the backend Render logs and configured model.
+
+A ChatGPT subscription does not include API usage credits. API billing is managed separately. Never put the key in frontend variables, source code, or GitHub.
+
+The Telugu setting sends a Telugu-only instruction to the assistant and translates the assistant's guided fallback. Some existing dashboard and technical labels may remain in English; the current translation coverage is not yet complete across every page.

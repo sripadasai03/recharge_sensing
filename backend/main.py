@@ -85,33 +85,55 @@ def _observations_db():
 def groundwater_assistant(payload:AssistantRequest):
     location=payload.location or {}
     context={k:location.get(k) for k in ('name','score','classification','factors','missing','constraints','observed') if k in location}
+    is_te=payload.language=='te'
     system=("You are ReChargeSense Groundwater Assistant for a Hyderabad student research prototype. "
       "Answer only from supplied project context and general safe groundwater education. Never invent local measurements, pollution buffers, lineaments, aquifer depth, costs, or engineering dimensions. "
       "Clearly distinguish preliminary suitability index from measured recharge or groundwater prediction. Recommend qualified hydrogeologist/engineer field checks before construction. "
-      "If data is missing, say so. Keep answers concise and use the requested language.")
-    key=os.environ.get('OPENAI_API_KEY')
+      "If data is missing, say so. " +
+      ("IMPORTANT: Write the entire answer only in natural Telugu script. Translate every heading, label, factor name and sentence. Do not leave English sentences or English field labels; keep standard units, numbers and unavoidable scientific abbreviations only." if is_te else "Answer entirely in English."))
+    key=os.environ.get('OPENAI_API_KEY','').strip()
+    ai_error=None
     if key:
         try:
             response=requests.post('https://api.openai.com/v1/chat/completions',headers={'Authorization':f'Bearer {key}','Content-Type':'application/json'},
-              json={'model':os.environ.get('OPENAI_MODEL','gpt-4o-mini'),'messages':[{'role':'system','content':system},{'role':'user','content':f"Language: {'Telugu' if payload.language=='te' else 'English'}\nSelected area context: {json.dumps(context,ensure_ascii=False)}\nQuestion: {payload.question}"}],'temperature':0.2},timeout=25)
-            response.raise_for_status()
-            answer=response.json()['choices'][0]['message']['content']
-            return {'answer':answer,'mode':'ai'}
-        except (requests.RequestException,KeyError,ValueError,TypeError):
-            pass
-    name=context.get('name') or ('ఎంచుకున్న ప్రాంతం' if payload.language=='te' else 'the selected area')
+              json={'model':os.environ.get('OPENAI_MODEL','gpt-4o-mini'),'messages':[{'role':'system','content':system},{'role':'user','content':f"Response language: {'Telugu only' if is_te else 'English only'}\nSelected area context: {json.dumps(context,ensure_ascii=False)}\nQuestion: {payload.question}"}],'temperature':0.2},timeout=35)
+            if response.status_code >= 400:
+                ai_error=f'OpenAI API returned HTTP {response.status_code}'
+                response.raise_for_status()
+            answer=response.json()['choices'][0]['message']['content'].strip()
+            if answer:
+                return {'answer':answer,'mode':'ai','ai_configured':True}
+            ai_error='OpenAI returned an empty answer'
+        except requests.RequestException as exc:
+            if ai_error is None:
+                ai_error=f'OpenAI request failed: {type(exc).__name__}'
+            print(f'[assistant] {ai_error}')
+        except (KeyError,ValueError,TypeError) as exc:
+            ai_error=f'Unexpected OpenAI response: {type(exc).__name__}'
+            print(f'[assistant] {ai_error}')
+    else:
+        ai_error='OPENAI_API_KEY is not set on this backend service'
+    name=context.get('name') or ('ఎంచుకున్న ప్రాంతం' if is_te else 'the selected area')
     score=context.get('score')
     factors=context.get('factors') or {}
     missing=context.get('missing') or []
-    if payload.language=='te':
-        answer=f"{name} కోసం అందుబాటులో ఉన్న ప్రాజెక్ట్ డేటాను మాత్రమే ఉపయోగించండి.\n"
-        if score is not None: answer+=f"సూటబిలిటీ సూచిక: {round(float(score)*100)}/100 ({context.get('classification','వర్గీకరణ అందుబాటులో లేదు')}). ఇది ప్రాథమిక స్క్రీనింగ్ సూచిక మాత్రమే; రీచార్జ్ శాతం లేదా భవిష్యత్ నీటి మట్టం అంచనా కాదు.\n"
-        answer+=f"అందుబాటులో ఉన్న అంశాలు: {', '.join(factors.keys()) or 'లేవు'}. మిస్సింగ్ అంశాలు: {', '.join(missing) or 'ఏవీ నమోదు కాలేదు'}. నిర్మాణం నిర్ణయించే ముందు స్థల పరిశీలన, కాలుష్య ప్రమాదం, నేల చొరబాటు మరియు భూగర్భ శాస్త్రాన్ని నిపుణులతో ధృవీకరించండి."
+    if is_te:
+        factor_names={'rainfall':'వర్షపాతం','soil':'నేల','slope':'వాలు','landcover':'భూ వినియోగం','geology':'భూగర్భ శాస్త్రం','rock':'రాతి రకం'}
+        available=', '.join(factor_names.get(str(x).lower(),str(x)) for x in factors.keys()) or 'సమాచారం అందుబాటులో లేదు'
+        missing_names=', '.join(factor_names.get(str(x).lower(),str(x)) for x in missing) or 'ఏవీ నమోదు కాలేదు'
+        answer=f'{name} ప్రాంతానికి ReChargeSense ప్రాజెక్టులో ప్రస్తుతం అందుబాటులో ఉన్న సమాచారాన్ని మాత్రమే వివరించగలను.\n'
+        if score is not None: classification=str(context.get('classification') or 'వర్గీకరణ అందుబాటులో లేదు')
+        class_te={'High':'ఎక్కువ','Moderate':'మధ్యస్థం','Low':'తక్కువ','Very High':'చాలా ఎక్కువ','Very Low':'చాలా తక్కువ'}
+        classification=class_te.get(classification,classification)
+        answer+=f"ప్రాథమిక అనుకూలత సూచిక: {round(float(score)*100)}/100 ({classification}). ఇది రీచార్జ్ శాతం కాదు; భూగర్భజల మట్టం అంచనా కూడా కాదు.\n"
+        answer+=f'అందుబాటులో ఉన్న అంశాలు: {available}. అందుబాటులో లేని అంశాలు: {missing_names}. నిర్మాణాన్ని ఎంచుకునే ముందు కాలుష్య ప్రమాదాలు, నీరు నేలలోకి ఇంకే సామర్థ్యం, వర్షాకాలంలో గరిష్ఠ భూగర్భజల మట్టం, భూగర్భ నిర్మాణం మరియు స్థల పరిమితులను స్థానిక నిపుణులతో పరిశీలించండి.'
+        status=('Render బ్యాక్‌ఎండ్‌లో OPENAI_API_KEY లేదు. సరైన బ్యాక్‌ఎండ్ సేవలో కీని జోడించి మళ్లీ డిప్లాయ్ చేయండి.' if not key else f'OpenAI సేవ స్పందించలేదు ({ai_error}). API కీ, API బిల్లింగ్ మరియు మోడల్ పేరును తనిఖీ చేయండి.')
     else:
         answer=f"For {name}, I can explain only the data currently supplied to ReChargeSense.\n"
         if score is not None: answer+=f"Preliminary suitability index: {round(float(score)*100)}/100 ({context.get('classification','classification unavailable')}). This is not a recharge percentage or a forecast of groundwater levels.\n"
         answer+=f"Available factor fields: {', '.join(factors.keys()) or 'not supplied'}. Missing factors: {', '.join(missing) or 'none recorded'}. Before choosing a structure, verify contamination risks, infiltration, seasonal high water table, geology and site constraints with qualified local professionals."
-    return {'answer':answer,'mode':'guided_fallback','ai_configured':False}
+        status=('OPENAI_API_KEY is missing from the Render backend service. Add it to the backend service and redeploy.' if not key else f'OpenAI did not respond ({ai_error}). Check the API key, API billing and model name.')
+    return {'answer':answer,'mode':'guided_fallback','ai_configured':bool(key),'ai_error':ai_error,'status_message':status}
 
 @app.post('/api/community/reports')
 def create_community_report(payload:CommunityReport):
