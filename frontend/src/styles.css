@@ -182,3 +182,69 @@
 /* View Results button scroll target within the For Future page */
 .future-comparison-anchor {scroll-margin-top:20px;outline:none}
 .future-comparison-anchor:focus-visible {outline:2px solid #248e77;outline-offset:5px;border-radius:12px}
+
+/* ReChargeSense 3.0 innovation workspace */
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.header-actions{display:flex;align-items:center;gap:14px}
+.header-language{display:flex;align-items:center;gap:6px;color:#668176;font-size:11px}
+.header-language button{border:0;background:transparent;color:#668176;padding:5px 3px;font-size:11px}
+.header-language button.active{color:#176d55;font-weight:800}
+.github-link{display:inline-flex;align-items:center;gap:6px;color:#214f42;text-decoration:none;border:1px solid #d6e4dc;background:#fff;border-radius:8px;padding:8px 11px;font-size:12px;font-weight:700}
+.github-link:hover{background:#edf7f1;border-color:#9fc9b4}
+.innovation-content{display:flex;flex-direction:column;gap:17px}
+.innovation-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.innovation-heading h1{margin:0 0 5px;font-size:25px;color:#204f40}
+.innovation-heading p{margin:0;color:#6c8479;font-size:13px}
+.language-switch{display:flex;gap:3px;background:#edf4ef;padding:4px;border-radius:9px;white-space:nowrap}
+.language-switch button{border:0;background:transparent;color:#607a6e;padding:7px 10px;border-radius:6px;font-size:11px}
+.language-switch button.active{background:#fff;color:#1d7159;font-weight:750;box-shadow:0 1px 3px #183a2914}
+.innovation-card{padding:19px;min-width:0}
+.innovation-card-title{display:flex;align-items:center;gap:11px;margin-bottom:15px}
+.innovation-card-title h2{font-size:16px;margin:0 0 4px;color:#244f42}
+.innovation-card-title p{font-size:11px;color:#789087;margin:0;line-height:1.5}
+.innovation-icon{width:38px;height:38px;border-radius:11px;background:#eaf4ee;color:#24795e;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.assistant-card{border-color:#cfe5d7;background:linear-gradient(135deg,#fff,#f7fbf8)}
+.assistant-messages{min-height:82px;max-height:260px;overflow:auto;background:#f5f9f6;border:1px solid #e3ede6;border-radius:9px;padding:12px;margin-bottom:10px}
+.assistant-messages>p{font-size:12px;line-height:1.6;margin:0}
+.assistant-message{max-width:88%;padding:9px 11px;border-radius:9px;margin:7px 0;background:#fff;border:1px solid #e3ece5}
+.assistant-message.user{margin-left:auto;background:#e8f4ec}
+.assistant-message b{font-size:10px;color:#38715c}
+.assistant-message p{font-size:12px;line-height:1.55;white-space:pre-wrap;margin:4px 0 0;color:#3f5d51}
+.assistant-message small{display:block;font-size:9px;color:#8a7761;margin-top:6px}
+.assistant-form{display:flex;gap:8px}
+.assistant-form input{flex:1;min-width:0;border:1px solid #d5e3da;border-radius:8px;padding:10px 12px;font-size:12px}
+.assistant-form button{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.innovation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.innovation-card label{display:block;color:#587469;font-size:11px;margin:12px 0}
+.innovation-card label>b{float:right;color:#28775e;font-variant-numeric:tabular-nums}
+.innovation-card input[type=range]{display:block;width:100%;margin-top:8px;accent-color:#238568}
+.roof-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.roof-results>div{background:#f2f8f4;border:1px solid #e1eee5;border-radius:8px;padding:11px;min-width:0}
+.roof-results span{display:block;font-size:9px;color:#6b8679;line-height:1.4;min-height:25px}
+.roof-results strong{display:block;font-size:17px;color:#1e765b;margin-top:5px;overflow-wrap:anywhere}
+.small-info{font-size:10px;line-height:1.55;color:#72867c}
+.structure-result{padding:13px;background:#eff7f1;border:1px solid #d8eade;border-radius:8px;color:#315f4d}
+.structure-result.warning{background:#fff7eb;border-color:#f0dfbf;color:#80613b}
+.structure-result strong{font-size:13px}
+.structure-result p{font-size:11px;line-height:1.55;margin:6px 0 0}
+.innovation-card h3{font-size:12px;color:#355f50;margin:15px 0 7px}
+.check-list{padding-left:18px;margin:7px 0;color:#637c70;font-size:11px;line-height:1.7}
+.confidence-number{font-size:32px;font-weight:800;color:#24795e;margin:8px 0}
+.confidence-track{height:9px;border-radius:10px;background:#e8efea;overflow:hidden;margin:8px 0 13px}
+.confidence-track i{display:block;height:100%;background:#2c9875;border-radius:10px}
+.innovation-card>p{font-size:11px;line-height:1.55;color:#5e786c}
+.layer-status{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #edf2ee;font-size:10px;color:#627c70}
+.layer-status b{color:#3a6b56;text-align:right}
+.priority-list,.validation-table{border:1px solid #e3ece5;border-radius:8px;overflow:hidden}
+.priority-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #edf2ee;font-size:11px;color:#4f6d60}
+.priority-row:last-child{border-bottom:0}
+.priority-row>b{color:#24795e}.priority-row strong{color:#24795e}.priority-row small{color:#81948a;font-size:9px}
+.community-form label{display:block;font-size:11px;color:#557367;margin:11px 0}
+.community-form input:not([type=file]),.community-form select,.community-form textarea{display:block;width:100%;margin-top:6px;padding:9px 10px;border:1px solid #d5e2da;border-radius:7px;background:#fff;color:#34584b;font-size:11px}
+.community-form textarea{min-height:85px;resize:vertical}
+.community-form input[type=file]{display:block;margin-top:7px;font-size:10px;max-width:100%}
+.form-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.community-form .hero-button{display:inline-flex;align-items:center;gap:7px}
+@media(max-width:760px){.header{align-items:flex-start}.header-actions{gap:7px}.github-link{padding:7px 8px;font-size:10px}.header-language{gap:3px}.innovation-grid{grid-template-columns:1fr}.innovation-heading{flex-direction:column}.roof-results{grid-template-columns:1fr 1fr}.roof-results>div:last-child{grid-column:1/-1}.priority-row{grid-template-columns:22px minmax(0,1fr) auto}.priority-row small{grid-column:2/-1}.assistant-form{flex-direction:column}.assistant-form button{justify-content:center}.tabs{overflow-x:auto}.tabs button{white-space:nowrap}}
+.priority-map{height:320px;width:100%;border-radius:9px;overflow:hidden;border:1px solid #dce9e0;margin:12px 0 14px}
+.structure-result small{display:block;margin-top:7px;font-size:10px;line-height:1.5;color:#678276}

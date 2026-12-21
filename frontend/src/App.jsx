@@ -7,6 +7,8 @@ import ObservedPanel from './components/ObservedPanel.jsx'
 import WellQuickInfo from './components/WellQuickInfo.jsx'
 import ScenarioCompareMaps from './components/ScenarioCompareMaps.jsx'
 import {getScenarioInsights} from './scenarioInsights.js'
+import InnovationHub from './components/InnovationHub.jsx'
+import {Github,Languages} from 'lucide-react'
 
 const API=import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 const BASE={rainfall:.22, soil:.27, slope:.20, landcover:.18, geology:.13}
@@ -26,6 +28,7 @@ const sources=[
 
 export default function App(){
  const [tab,setTab]=useState('home')
+ const [language,setLanguage]=useState('en')
  const comparisonMapsRef=useRef(null)
  const [data,setData]=useState(null)
  const [baselineData,setBaselineData]=useState(null)
@@ -121,9 +124,9 @@ export default function App(){
  const activeScenario=changeMode!=='baseline' && (payload.rainfall_change!==0||payload.urbanization_change!==0||
   (payload.weights&&Object.keys(BASE).some(k=>Math.abs(payload.weights[k]-BASE[k])>.00001)))
  return <div className="site">
-  <header className="header"><button className="logo logo-button" onClick={()=>setTab('home')}><span className="logo-mark"><Droplets size={21}/></span><div><b>ReChargeSense</b><small>Groundwater recharge planning</small></div></button></header>
+  <header className="header"><button className="logo logo-button" onClick={()=>setTab('home')}><span className="logo-mark"><Droplets size={21}/></span><div><b>ReChargeSense</b><small>Groundwater recharge planning</small></div></button><div className="header-actions"><div className="header-language"><Languages size={15}/><button className={language==='en'?'active':''} onClick={()=>setLanguage('en')}>EN</button><span>|</span><button className={language==='te'?'active':''} onClick={()=>setLanguage('te')}>తెలుగు</button></div><a className="github-link" href="https://github.com/sripadasai03/recharge_sensing" target="_blank" rel="noreferrer" aria-label="Open ReChargeSense GitHub repository"><Github size={17}/> GitHub</a></div></header>
   <nav className="tabs" aria-label="Pages">
-   {[["home","Home"],["water","Water scoring"],["future","For future"]].map(([key,name])=><button key={key} className={tab===key?'current':''} onClick={()=>setTab(key)}>{name}</button>)}
+   {[['home',language==='te'?'హోమ్':'Home'],['water',language==='te'?'నీటి స్కోరింగ్':'Water scoring'],['future',language==='te'?'భవిష్యత్తు':'For future'],['tools',language==='te'?'సాధనాలు & పరిశోధన':'Tools & research']].map(([key,name])=><button key={key} className={tab===key?'current':''} onClick={()=>setTab(key)}>{name}</button>)}
   </nav>
   {tab==='home'&&<main className="content home-content">
    <div className="home-hero"><div className="home-tag">Groundwater project · Hyderabad</div><h1>ReChargeSense</h1><h2>An Explainable GeoAI-Based Groundwater Recharge Planning and Decision Support System</h2><p>Find places that could be suitable for helping rainwater enter the ground.</p><button className="hero-button" onClick={()=>setTab('water')}>Check a place <ArrowRight size={17}/></button></div>
@@ -155,6 +158,7 @@ export default function App(){
    <ObservedPanel point={observedPoint} focusWellId={focusWellId}/>
    <section className="panel table-panel"><h2>Areas with the highest scores</h2><p className="muted">These are nearby map areas. Tap Show to view the location and its score.</p>{candidates.length?<div className="table-scroll"><table><thead><tr><th>Area</th><th>Score</th><th>Level</th><th></th></tr></thead><tbody>{(data?.summary?.top_candidates||[]).map(p=><tr key={p.id}><td>{p.name || `Area near ${p.centroid?.[1]?.toFixed(3)}°N, ${p.centroid?.[0]?.toFixed(3)}°E`}</td><td>{scoreText(p.suitability_score)}</td><td>{p.classification}</td><td><button className="link-btn" onClick={()=>chooseSite(p.id)}>Show</button></td></tr>)}</tbody></table></div>:<p className="muted">The list will appear after the Hyderabad land-cover and elevation maps have been processed.</p>}</section>
   </main>}
+  {tab==='tools'&&<InnovationHub selected={selected} sites={sites} geoData={data} language={language} onLanguageChange={setLanguage}/> }
   {tab==='future'&&<main className="content"><div className="intro"><div><h1>For future</h1><p>Try environmental assumptions and compare two synchronized maps, factor contributions, and planning insights.</p></div></div>{error&&<p className="error-msg">{error}</p>}
    <div className="future-layout"><section className="panel scenario-panel"><h2>What would you like to change?</h2><p className="muted">Change the assumptions and compare the original and updated scores alongside each other.</p>
     <div className="scenario-presets"><span>Quick scenarios</span><div><button onClick={()=>applyScenario('dry')}>20% less rain</button><button onClick={()=>applyScenario('built')}>More built-up land</button><button onClick={()=>applyScenario('both')}>Combined changes</button></div></div>

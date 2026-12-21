@@ -51,6 +51,33 @@ class UpgradeTests(unittest.TestCase):
         self.assertTrue(r.content.startswith(b'%PDF'))
         self.assertGreater(len(r.content),2500)
 
+
+    def test_assistant_returns_grounded_fallback_without_key(self):
+        with patch.dict('os.environ',{},clear=True):
+            r=client.post('/api/assistant',json={'question':'What does the score mean?','language':'en',
+                'location':{'name':'Shaikpet','score':0.66,'classification':'Moderate','factors':{'soil':0.5},'missing':['geology']}})
+        self.assertEqual(r.status_code,200)
+        self.assertEqual(r.json()['mode'],'guided_fallback')
+        self.assertIn('not a recharge percentage',r.json()['answer'])
+
+    def test_validation_endpoint_is_available(self):
+        r=client.get('/api/innovation/validation')
+        self.assertEqual(r.status_code,200)
+        self.assertIn('paired_wells',r.json())
+        self.assertIn('method',r.json())
+
+    def test_community_report_is_saved_separately(self):
+        import sqlite3
+        r=client.post('/api/community/reports',json={'type':'Test observation','description':'Automated test only','lat':17.4,'lon':78.4})
+        self.assertEqual(r.status_code,200)
+        report_id=r.json()['report_id']
+        db=sqlite3.connect(Path(__file__).resolve().parents[1]/'data'/'observations.sqlite')
+        try:
+            row=db.execute('SELECT status,description FROM community_reports WHERE report_id=?',(report_id,)).fetchone()
+            self.assertEqual(row,('pending_verification','Automated test only'))
+            db.execute('DELETE FROM community_reports WHERE report_id=?',(report_id,));db.commit()
+        finally:db.close()
+
     def test_csv_still_works(self):
         r=client.post('/api/report.csv',json={})
         self.assertEqual(r.status_code,200)

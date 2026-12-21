@@ -1,12 +1,12 @@
 """RechargeSense API: Hyderabad maps and groundwater monitoring wells."""
 from __future__ import annotations
-import csv, io, json, os
+import csv, io, json, os, sqlite3, re, requests
 from pathlib import Path
-from typing import Dict,Optional
+from typing import Dict,Optional,Literal
 from fastapi import FastAPI,HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel,Field
+from pydantic import BaseModel,Field,model_validator
 from fastapi.responses import Response
 from .pdf_report import build_pdf_report
 from .scoring import FACTORS,DEFAULT_WEIGHTS,analyze
@@ -50,6 +50,103 @@ class PdfRequest(Scenario):
     place_name:Optional[str]=Field(default=None,max_length=160)
     place_lat:Optional[float]=Field(default=None,ge=-90,le=90)
     place_lon:Optional[float]=Field(default=None,ge=-180,le=180)
+
+
+class AssistantRequest(BaseModel):
+    question:str=Field(min_length=2,max_length=1200)
+    language:Literal['en','te']='en'
+    location:Optional[dict]=None
+
+class CommunityReport(BaseModel):
+    type:str=Field(min_length=3,max_length=80)
+    description:str=Field(min_length=5,max_length=1500)
+    lat:Optional[float]=Field(default=None,ge=-90,le=90)
+    lon:Optional[float]=Field(default=None,ge=-180,le=180)
+    photo:Optional[str]=None
+
+    @model_validator(mode='after')
+    def paired_coordinates(self):
+        if (self.lat is None)!=(self.lon is None):
+            raise ValueError('Provide both latitude and longitude, or leave both blank.')
+        if self.photo and (len(self.photo)>4_200_000 or not re.match(r'^data:image/(png|jpeg|webp);base64,',self.photo)):
+            raise ValueError('Photo must be a PNG, JPEG or WebP image smaller than 3 MB.')
+        return self
+
+def _observations_db():
+    db=sqlite3.connect(ROOT/'data'/'observations.sqlite')
+    db.execute("""CREATE TABLE IF NOT EXISTS community_reports (
+      report_id INTEGER PRIMARY KEY AUTOINCREMENT, report_type TEXT NOT NULL, description TEXT NOT NULL,
+      lat REAL, lon REAL, photo_data_url TEXT, status TEXT NOT NULL DEFAULT 'pending_verification',
+      submitted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""")
+    db.commit()
+    return db
+
+@app.post('/api/assistant')
+def groundwater_assistant(payload:AssistantRequest):
+    location=payload.location or {}
+    context={k:location.get(k) for k in ('name','score','classification','factors','missing','constraints','observed') if k in location}
+    system=("You are ReChargeSense Groundwater Assistant for a Hyderabad student research prototype. "
+      "Answer only from supplied project context and general safe groundwater education. Never invent local measurements, pollution buffers, lineaments, aquifer depth, costs, or engineering dimensions. "
+      "Clearly distinguish preliminary suitability index from measured recharge or groundwater prediction. Recommend qualified hydrogeologist/engineer field checks before construction. "
+      "If data is missing, say so. Keep answers concise and use the requested language.")
+    key=os.environ.get('OPENAI_API_KEY')
+    if key:
+        try:
+            response=requests.post('https://api.openai.com/v1/chat/completions',headers={'Authorization':f'Bearer {key}','Content-Type':'application/json'},
+              json={'model':os.environ.get('OPENAI_MODEL','gpt-4o-mini'),'messages':[{'role':'system','content':system},{'role':'user','content':f"Language: {'Telugu' if payload.language=='te' else 'English'}\nSelected area context: {json.dumps(context,ensure_ascii=False)}\nQuestion: {payload.question}"}],'temperature':0.2},timeout=25)
+            response.raise_for_status()
+            answer=response.json()['choices'][0]['message']['content']
+            return {'answer':answer,'mode':'ai'}
+        except (requests.RequestException,KeyError,ValueError,TypeError):
+            pass
+    name=context.get('name') or ('ఎంచుకున్న ప్రాంతం' if payload.language=='te' else 'the selected area')
+    score=context.get('score')
+    factors=context.get('factors') or {}
+    missing=context.get('missing') or []
+    if payload.language=='te':
+        answer=f"{name} కోసం అందుబాటులో ఉన్న ప్రాజెక్ట్ డేటాను మాత్రమే ఉపయోగించండి.\n"
+        if score is not None: answer+=f"సూటబిలిటీ సూచిక: {round(float(score)*100)}/100 ({context.get('classification','వర్గీకరణ అందుబాటులో లేదు')}). ఇది ప్రాథమిక స్క్రీనింగ్ సూచిక మాత్రమే; రీచార్జ్ శాతం లేదా భవిష్యత్ నీటి మట్టం అంచనా కాదు.\n"
+        answer+=f"అందుబాటులో ఉన్న అంశాలు: {', '.join(factors.keys()) or 'లేవు'}. మిస్సింగ్ అంశాలు: {', '.join(missing) or 'ఏవీ నమోదు కాలేదు'}. నిర్మాణం నిర్ణయించే ముందు స్థల పరిశీలన, కాలుష్య ప్రమాదం, నేల చొరబాటు మరియు భూగర్భ శాస్త్రాన్ని నిపుణులతో ధృవీకరించండి."
+    else:
+        answer=f"For {name}, I can explain only the data currently supplied to ReChargeSense.\n"
+        if score is not None: answer+=f"Preliminary suitability index: {round(float(score)*100)}/100 ({context.get('classification','classification unavailable')}). This is not a recharge percentage or a forecast of groundwater levels.\n"
+        answer+=f"Available factor fields: {', '.join(factors.keys()) or 'not supplied'}. Missing factors: {', '.join(missing) or 'none recorded'}. Before choosing a structure, verify contamination risks, infiltration, seasonal high water table, geology and site constraints with qualified local professionals."
+    return {'answer':answer,'mode':'guided_fallback','ai_configured':False}
+
+@app.post('/api/community/reports')
+def create_community_report(payload:CommunityReport):
+    db=_observations_db()
+    try:
+        cur=db.execute('INSERT INTO community_reports(report_type,description,lat,lon,photo_data_url) VALUES(?,?,?,?,?)',
+          (payload.type,payload.description,payload.lat,payload.lon,payload.photo))
+        db.commit()
+        return {'report_id':cur.lastrowid,'status':'pending_verification','message':'Saved separately from official groundwater observations.'}
+    finally: db.close()
+
+@app.get('/api/innovation/validation')
+def innovation_validation():
+    db=_observations_db()
+    try:
+        wells=db.execute("SELECT count(*) FROM wells WHERE lat BETWEEN 17.27 AND 17.57 AND lon BETWEEN 78.31 AND 78.65 AND upper(coalesce(district,'')) IN ('HYDERABAD','RANGAREDDY','MEDCHAL')").fetchone()[0]
+        rows=db.execute("""WITH yearly AS (
+          SELECT l.well_id,substr(l.date,1,4) AS yr,
+            AVG(CASE WHEN substr(l.date,6,2) IN ('06','07','08') THEN l.level_mbgl END) AS pre,
+            AVG(CASE WHEN substr(l.date,6,2) IN ('10','11','12') THEN l.level_mbgl END) AS post
+          FROM well_levels l GROUP BY l.well_id,substr(l.date,1,4)
+          HAVING pre IS NOT NULL AND post IS NOT NULL
+        ), paired AS (
+          SELECT well_id,AVG(pre) AS pre,AVG(post) AS post,COUNT(*) AS years
+          FROM yearly GROUP BY well_id
+        )
+        SELECT w.well_id,w.name,p.pre,p.post,p.years FROM paired p
+        JOIN wells w ON w.well_id=p.well_id
+        WHERE w.lat BETWEEN 17.27 AND 17.57 AND w.lon BETWEEN 78.31 AND 78.65
+          AND upper(coalesce(w.district,'')) IN ('HYDERABAD','RANGAREDDY','MEDCHAL')
+        ORDER BY p.years DESC,w.name""").fetchall()
+        paired=[{'well_id':r[0],'name':r[1],'pre_mbgl':round(r[2],2),'post_mbgl':round(r[3],2),'change_mbgl':round(r[3]-r[2],2),'paired_years':r[4]} for r in rows]
+        return {'wells':wells,'paired_wells':len(paired),'comparisons':sum(r[4] for r in rows),'examples':paired[:30],
+          'method':'For each well, compare June-August and October-December averages within the same calendar year, then average only years with both seasons. Descriptive seasonal association, not causal validation.'}
+    finally: db.close()
 
 def run(payload:Scenario):
     if payload.weights is not None:

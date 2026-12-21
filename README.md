@@ -1,181 +1,261 @@
-# ReChargeSense 💧
+# recharge_sensing
+ReChargeSense is a web-based groundwater recharge planning system that uses geographical data to identify suitable recharge areas in Hyderabad, visualize groundwater records, and explore changes in environmental conditions.
+# ReChargeSense
 
-### An Explainable Geospatial Groundwater Recharge Planning and Decision-Support System
+### An Explainable GeoAI-Based Groundwater Recharge Planning and Decision Support System
 
-**Team:** RenewCrew  
-**Event:** GNITS–NRSC Hackathon 2026  
-**Study area:** Hyderabad, Telangana, India  
-**Live website:** https://recharge-sensing.onrender.com  
-**Repository:** https://github.com/sripadasai03/recharge_sensing
+**Team:** RenewCrew
 
-## Overview
+**Hackathon:** GNITS – NRSC Hackathon 2026
 
-ReChargeSense is an interactive web application that helps users explore potential groundwater recharge suitability across a pilot area of Hyderabad. It combines environmental datasets, calculates a transparent preliminary suitability score for mapped areas, displays groundwater monitoring information, and lets users compare possible environmental scenarios.
+**Domain:** Geospatial Technology, Remote Sensing and Sustainable Water Resource Management
 
-The aim is to make geospatial information easier to understand and useful for early-stage water-resource planning. **The scores are preliminary screening indices—not measured recharge percentages, engineering approvals, or validated predictions of groundwater levels.**
+## About the Project
+
+Groundwater is an important source of water for households, farming and industries. Due to increasing water usage, urban development and changes in rainfall, many areas face groundwater shortages.
+
+ReChargeSense is a web application developed to help identify areas that may be suitable for groundwater recharge.
+
+The project uses geographical and environmental data, including rainfall, soil, land cover and terrain slope, to calculate preliminary suitability scores.
+
+It also displays groundwater monitoring records and allows users to explore how changes in environmental conditions may affect the results.
+
+The initial study area focuses on selected parts of Hyderabad, Telangana.
 
 ## Features
 
-### 1. Home
-- Overview of groundwater recharge, the project, and its environmental data sources.
-- Introduction to how the platform supports preliminary recharge planning.
+**1. Home**
 
-### 2. Water Scoring
-- Search Hyderabad localities, enter coordinates or grid references, or click on the map.
-- Use **My Location** with browser permission to view the corresponding grid cell when inside the study area.
-- Switch between **street** and **satellite** basemaps.
-- Explore color-coded scoring cells, hover details, a map legend, a selected-location marker, and **Reset Map**.
-- Inspect suitability ratings, contributing environmental factors, and available groundwater monitoring records.
-- Review shortlisted candidate areas and export results as **CSV or PDF**.
+- Introduction to ReChargeSense
+- Information about groundwater recharge
+- Project uses and benefits
+- Overview of data sources
 
-### 3. For Future — Scenario Simulator
-- Change rainfall assumptions, built-up/urbanization assumptions, and factor weights.
-- Click **View Results** to jump to synchronized **Before vs After** maps on the same page.
-- Compare baseline and modified scores, factor contributions, classification changes, and scenario insights.
-- Explore how changes affect the *model's suitability index*; scenarios are not forecasts of future groundwater levels.
+**2. Water Scoring**
 
-## How the Suitability Score Works
+- Search for places in Hyderabad
+- View locations on an interactive map
+- Check available groundwater recharge suitability scores
+- Understand the factors affecting each score
+- View nearby groundwater monitoring wells
+- Explore previous groundwater-level readings
+- View areas with higher preliminary suitability
 
-The application uses a **weighted overlay method**. Environmental inputs are converted to factor ratings between 0 and 1 and combined using:
+**3. For Future**
 
-\[
-S = 100 \times \sum_i w_i r_i
-\]
+- Explore changes in rainfall
+- Simulate changes in land use
+- Adjust scoring factor weights
+- Observe how different conditions affect suitability scores
 
-where `rᵢ` is a factor's normalized rating and `wᵢ` is its effective weight. When a factor is missing, the backend excludes it and renormalizes the weights of the available factors rather than inventing a value.
+## Data Sources
 
-| Environmental factor | Default weight |
-|---|---:|
-| Rainfall | 22% |
-| Soil properties | 27% |
-| Terrain slope | 20% |
-| Land use / land cover | 18% |
-| Geology / recharge conditions | 13% |
+The project uses publicly available geographical datasets and groundwater monitoring records.
 
-The backend classifies eligible areas as **High** (70–100), **Moderate** (40–below 70), or **Low** (below 40). Separate land-cover constraints can mark an area **Excluded**. These weights, ratings, thresholds, and constraints are provisional research assumptions and require expert review and field validation.
+| Data | Source | Purpose |
+|---|---|---|
+| Rainfall | ERA5-Land / Open-Meteo | Historical rainfall information |
+| Land cover | ESA WorldCover | Identifying built-up, agricultural and vegetated areas |
+| Elevation | NASADEM / SRTM | Calculating terrain slope |
+| Soil | ISRIC SoilGrids | Sand and clay properties, when available |
+| Groundwater levels | Telangana monitoring-well records | Historical water-level observations |
+| Rainfall records | IMD | State-level rainfall reference |
+| Map and place search | OpenStreetMap | Map display and location search |
 
-**Example:** A displayed score of `66/100` is a relative suitability index. It does **not** mean 66% of rainfall becomes groundwater recharge.
+Geological data will be added when suitable rock-type and aquifer information is available.
 
-## Environmental Data and Maps
+## How It Works
 
-| Layer | Source / role |
-|---|---|
-| Rainfall | Open-Meteo / ERA5-derived historical rainfall surfaces |
-| Land cover | ESA WorldCover 2021 |
-| Elevation and slope | SRTM elevation data |
-| Soil texture | ISRIC SoilGrids sand and clay data |
-| Geological conditions | TGRAC geological / recharge-condition reference data, where available |
-| Groundwater observations | Telangana monitoring-well records stored separately from suitability scores |
-| Rainfall reference records | IMD Telangana records stored separately from local scoring |
-| Base map and location search | OpenStreetMap and public geocoding services; optional satellite basemap |
+1. The user searches for a place or selects an area on the map.
+2. The system identifies the available environmental information.
+3. Each available factor is given a suitability rating.
+4. The ratings are combined using a weighted scoring method.
+5. The application displays the preliminary suitability score and its contributing factors.
+6. Nearby groundwater monitoring records are displayed where available.
+7. Users can test how changes in environmental conditions affect the results.
 
-The included `data/real_sites.geojson` contains **90 processed scoring cells** for the current Hyderabad pilot. The original environmental products have different spatial resolutions; finer map display does not imply more precise measurements. Some place names depend on external geocoding services, and the current source observations include records requiring verification.
+The scoring model currently uses the environmental factors successfully processed for the selected area. Missing factors are not assigned artificial values.
 
-## Technology Stack
+## Technologies Used
 
-- **Frontend:** React, JavaScript, Vite, React Leaflet, Leaflet, CSS
-- **Backend:** Python, FastAPI, Uvicorn
-- **Geospatial processing:** Rasterio, NumPy, Shapely, PyProj
-- **Data:** GeoJSON, GeoTIFF, SQLite, CSV
-- **Reports:** ReportLab (PDF), CSV export
-- **Hosting:** GitHub and Render (Static Site + Python Web Service)
+**Frontend**
+- React.js
+- JavaScript
+- HTML and CSS
+- Leaflet
+
+**Backend**
+- Python
+- FastAPI
+
+**Data Processing**
+- NumPy
+- Pandas
+- GeoPandas
+- Rasterio
+- Geospatial data analysis
+
+**Tools**
+- Visual Studio Code
+- GitHub
+- OpenStreetMap
 
 ## Project Structure
 
 ```text
-recharge_sensing/
+ReChargeSense/
+│
 ├── frontend/
-│   ├── src/
-│   │   ├── App.jsx                  # Three pages and main app logic
-│   │   ├── scenarioInsights.js      # Before/after insight calculations
-│   │   ├── styles.css
-│   │   └── components/              # Maps, search, factor bars, observations
-│   ├── package.json
-│   └── package-lock.json
+│   └── Website files
+│
 ├── backend/
-│   ├── main.py                      # FastAPI routes and API setup
-│   ├── scoring.py                   # Weighted scoring and scenario analysis
-│   ├── observations.py              # Place search and monitoring records
-│   └── pdf_report.py                # PDF report generation
-├── geospatial/                     # Data preparation and raster processing
+│   └── API and scoring logic
+│
+├── geospatial/
+│   └── Map processing and data scripts
+│
 ├── data/
-│   ├── real_sites.geojson           # Processed scoring cells
-│   ├── observations.sqlite          # Groundwater and rainfall records
-│   └── records/                     # Reference CSV files
-├── tests/                           # Backend and scenario checks
-├── requirements.txt                 # Python dependencies
-├── .gitignore
+│   └── Groundwater records and map data
+│
+├── requirements.txt
+├── setup.bat
+├── data.bat
+├── start.bat
 └── README.md
 ```
 
-## Run Locally
+## How to Run the Project
 
-**Prerequisites:** Python and Node.js with npm.
+### Requirements
 
-1. Clone the repository and enter the project directory:
+- Python
+- Node.js and npm
+- Internet connection for downloading geographical data and online maps
 
-   ```bash
-   git clone https://github.com/sripadasai03/recharge_sensing.git
-   cd recharge_sensing
-   ```
+### Step 1: Download the Project
 
-2. Install Python dependencies and start the API (terminal 1):
+Clone the repository or download it as a ZIP file and extract it.
 
-   ```bash
-   python -m pip install -r requirements.txt
-   python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
-   ```
+### Step 2: Install Dependencies
 
-3. Start the React development server (terminal 2):
+Run:
 
-   ```bash
-   cd frontend
-   npm ci
-   npm run dev
-   ```
+`setup.bat`
 
-4. Open `http://localhost:5173` and check the backend at `http://127.0.0.1:8000/api/health`.
+This installs the required Python and React packages.
 
-The frontend defaults to `http://127.0.0.1:8000` when `VITE_API_URL` is not set. Preparing or regenerating environmental rasters is a separate process handled by the scripts in `geospatial/`; it is **not required for every normal website start** when processed data is present.
+### Step 3: Prepare the Data
 
-## Deploy on Render
+Run:
 
-The website uses **two existing Render services**, both connected to the same GitHub repository:
+`data.bat`
 
-| Setting | Python backend — Web Service | React frontend — Static Site |
-|---|---|---|
-| Root directory | Repository root (blank) | `frontend` |
-| Build command | `pip install -r requirements.txt` | `npm ci && npm run build` |
-| Start / publish | `uvicorn backend.main:app --host 0.0.0.0 --port $PORT` | Publish directory: `dist` |
+This downloads available environmental data and prepares the groundwater suitability map.
 
-On the **frontend Static Site**, set `VITE_API_URL` to the **actual HTTPS URL of your deployed backend**. Then rebuild/redeploy the frontend so Vite includes the value. Ensure the backend CORS configuration allows the public frontend origin.
+The process requires internet access. Some sources may be temporarily unavailable.
 
-**Important:** Commit `data/real_sites.geojson` and `data/observations.sqlite` so the deployed backend can read the processed map and monitoring records. Raw raster files under `data/raw/` are excluded by `.gitignore` and are not required for serving the *already processed* scoring cells.
+### Step 4: Start the Application
 
-After deployment, open `[BACKEND_URL]/api/health`. For the bundled pilot dataset, `data_mode` should be `HYDERABAD_SCREENING` and `scored_area_count` should be `90`.
+Run:
 
-## API Overview
+`start.bat`
 
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/api/health` | GET | Service and dataset status |
-| `/api/metadata` | GET | Factor and project metadata |
-| `/api/coverage` | GET | Available source coverage and download status |
-| `/api/analyze` | POST | Baseline or scenario suitability analysis |
-| `/api/places/search` | GET | Search places or coordinates |
-| `/api/places/suggestions` | GET | Search suggestions |
-| `/api/groundwater/nearby` | GET | Nearby groundwater monitoring wells |
-| `/api/report.csv` | POST | Download CSV results |
-| `/api/report.pdf` | POST | Download PDF report |
+Open the website in your browser:
 
-## Limitations and Next Steps
+`http://localhost:5173`
 
-ReChargeSense is a **pilot decision-support prototype**, not a certified recharge-site selection system. The scoring weights and factor transformations are heuristics; groundwater records may contain missing, zero, or questionable coordinates; public geocoding services may be unavailable; and the dataset requires independent scientific and field validation. In particular, soil raster units should be checked before regenerating ratings.
+The backend API runs at:
 
-Planned improvements include expert-calibrated weights, stronger uncertainty reporting, field validation, finer spatial data where available, and expanded geographic coverage. Any proposed recharge construction still requires site-specific hydrogeological and engineering assessment.
+`http://127.0.0.1:8000`
+
+## Current Project Status
+
+The project currently includes the website, place search, groundwater monitoring records, environmental scoring, and scenario analysis.
+
+Rainfall, slope and land-cover layers have been used in the current prototype. Soil and geological information require further integration where suitable datasets are available.
+
+The generated suitability scores are preliminary estimates based on available geographical information. Further geological assessment and validation are required before selecting actual groundwater recharge construction sites.
+
+## Future Improvements
+
+- Integrate complete soil and geological datasets
+- Improve groundwater recharge suitability assessment
+- Expand the study area
+- Improve site-ranking accuracy
+- Validate results using groundwater observations and regional studies
+- Generate detailed groundwater assessment reports
 
 ## Team
 
-**Team RenewCrew**  
-G. Narayanamma Institute of Technology and Science (for Women), Hyderabad  
-Developed for the **GNITS–NRSC Hackathon 2026**.
+**RenewCrew**
+
+Developed for the **GNITS – NRSC Hackathon 2026**.
+
+G. Narayanamma Institute of Technology and Science (for Women), Hyderabad.
+
+
+## Public Render deployment and map checks
+
+Keep your two existing Render services. Do not delete and recreate them for a
+missing score or inaccurate location. Push updated code through GitHub.
+
+- **Python Web Service:** repository root blank; build: `pip install -r requirements.txt`;
+  start: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`.
+- **React Static Site:** root directory `frontend`; build: `npm install && npm run build`;
+  publish `dist`. Set `VITE_API_URL` to the actual Python Web Service HTTPS URL.
+  After changing Vite environment variables, redeploy the Static Site.
+- `data/real_sites.geojson` **must be committed to GitHub**. It contains the
+  precomputed Hyderabad suitability map (90 cells in this project). Raw `.tif`
+  downloads are excluded from Git by `.gitignore`, which is intentional.
+- Visit `[your-backend-url]/api/health` and verify `scored_area_count` is **90**
+  and `data_mode` is `HYDERABAD_SCREENING`. `/api/analyze` is a POST endpoint.
+- Search `Shaikpet`: the locality should now resolve to approximately
+  `17.4058, 78.40065`, not the uploaded well record `17.5919, 79.2738`.
+  A few additional Hyderabad neighborhoods have audited OpenStreetMap
+  representative points (Gachibowli, Golconda, Miyapur, Jubilee Hills).
+  Other place names use the online Photon service. If the online geocoder is
+  unavailable, the app no longer substitutes an unverified well position.
+- The supplied groundwater well CSV contains questionable coordinates and
+  zero readings. Historical observations are preserved, but map searches avoid
+  using out-of-coverage well coordinates as locality positions. The remaining
+  well coordinates and zero measurements require independent verification.
+- Location accuracy for other place names still depends on the external Photon
+  geocoding service. It can be slow or rate-limited.
+
+**Important:** Environmental suitability scores remain provisional screening
+indices. This update corrects map selection and reporting, not ground-truth
+validation of the geospatial datasets or groundwater measurements.
+
+## December 2026 usability update
+
+See **`FEATURE_UPGRADE_GUIDE.md`** for full instructions on the improved place search, satellite/streets map switch, Reset map, hover information, expandable legend, For Future baseline/scenario comparison and PDF report downloads. Both the existing React frontend and FastAPI backend need to be redeployed from the same GitHub commit. Preliminary suitability scores remain subject to scientific validation.
+
+## ReChargeSense 3.0 – Tools & Research Workspace
+
+The latest interface adds a fourth **Tools & Research** workspace:
+
+- **Groundwater assistant:** answers from the selected area's project context. To enable generative AI answers, set `OPENAI_API_KEY` as a secret environment variable on the Render backend. `OPENAI_MODEL` is optional (defaults to `gpt-4o-mini`). Without a key, the endpoint returns a clearly labelled guided, rule-based fallback; it does not pretend that an LLM is connected.
+- **English / Telugu selector:** translates the navigation and the new Tools & Research workspace. Existing map labels, source names, units and some legacy page copy remain in English in this release.
+- **Structure recommender:** preliminary rule-based screening using available slope/geology attributes. It always requires field checks; no pollution-safety layer is currently available.
+- **Rooftop calculator:** estimates annual runoff and design-storm runoff volume with `roof area × rainfall × runoff coefficient`. Tanker equivalence assumes 5,000 L. Storage footprint and cost are editable planning assumptions, not construction designs or quotations.
+- **Data reliability indicator:** a transparent 0–100 completeness/proximity indicator based on factor coverage, distance to the nearest imported monitoring well, and age of its latest record. It is not statistical confidence or prediction accuracy.
+- **Hard-rock geology panel:** displays the current TGRAC rock/aquifer attributes where present. Fracture lineaments and weathered-zone thickness are explicitly marked unavailable until sourced and processed.
+- **Priority shortlist:** a preliminary screening order based on suitability and available built-up fraction. It is not a validated groundwater-stress map.
+- **Community reports:** residents can submit observations and an optional photo. Records are stored in a separate `community_reports` table with `pending_verification` status and are never mixed into official observations or suitability scores.
+- **Seasonal validation explorer:** compares within-year June–August and October–December monitoring-well averages for paired years in the Hyderabad pilot bounding area. It is descriptive only and does not prove recharge causation.
+
+### New API endpoints
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/assistant` | POST | Context-aware assistant; uses OpenAI when `OPENAI_API_KEY` is configured, otherwise guided fallback |
+| `/api/community/reports` | POST | Save an unverified community observation and optional image |
+| `/api/innovation/validation` | GET | Return seasonal paired groundwater observation summaries |
+
+### Render configuration for the assistant
+
+In the existing Python backend Web Service, open **Environment** and add `OPENAI_API_KEY` as a secret. Optionally add `OPENAI_MODEL`. Save and redeploy the backend. Never put the API key in React code, GitHub, README examples, or a frontend `VITE_` variable. The app remains usable in guided fallback mode if no key is configured.
+
+### Important research limitations
+
+The structure suggestions, rooftop sizing proxy, priority ordering and reliability indicator are early-stage decision-support aids. Pollution proximity, detailed fracture lineaments and weathered-zone thickness are not present in the current dataset. Community submissions remain unverified. The seasonal validation explorer is not causal model validation. Construction decisions require site-specific hydrogeological, water-quality and engineering assessment.
